@@ -64,6 +64,22 @@ export function DashboardPage() {
   return (
     <div>
       <div className="relative mb-6 overflow-hidden rounded-[var(--radius-card)] bg-accent p-6 text-white shadow-[var(--shadow-soft)] sm:p-8">
+        {/* Animated background decoration — drifting gradient blobs, a subtle panning dot-grid, and a looping wave to echo the "fluid transmission" brand */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="hero-grid absolute inset-0 opacity-60" />
+          <div className="hero-blob-1 absolute -left-16 -top-24 h-80 w-80 rounded-full bg-primary/60 blur-3xl" />
+          <div className="hero-blob-2 absolute -bottom-28 right-0 h-96 w-96 rounded-full bg-white/20 blur-3xl" />
+          <div className="hero-blob-3 absolute right-20 top-0 h-56 w-56 rounded-full bg-primary/50 blur-2xl" />
+          <div className="hero-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-16 overflow-hidden opacity-80">
+            <svg className="hero-wave-track h-full w-[200%]" viewBox="0 0 200 20" preserveAspectRatio="none">
+              <path
+                d="M0,14 C25,6 25,22 50,14 C75,6 75,22 100,14 C125,6 125,22 150,14 C175,6 175,22 200,14 L200,20 L0,20 Z"
+                fill="rgba(255,255,255,0.16)"
+              />
+            </svg>
+          </div>
+        </div>
         <div className="relative max-w-2xl">
           <h2 className="text-xl font-bold leading-snug tracking-tight sm:text-2xl">
             One system. One Sales Order Number. One view of the business.
