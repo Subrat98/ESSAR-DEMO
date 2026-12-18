@@ -4,6 +4,7 @@ import {
   Droplets,
   FileText,
   LogOut,
+  Menu,
   Moon,
   Plus,
   Receipt,
@@ -33,7 +34,7 @@ import { useAppStore } from "@/store"
 import { useAlerts } from "@/features/dashboard/useAlerts"
 import { GlobalSearch } from "./GlobalSearch"
 
-export function TopBar() {
+export function TopBar({ onMenuClick }: { onMenuClick: () => void }) {
   const navigate = useNavigate()
   const theme = useAppStore((s) => s.theme)
   const toggleTheme = useAppStore((s) => s.toggleTheme)
@@ -58,12 +59,21 @@ export function TopBar() {
   if (!currentUser) return null
 
   return (
-    <header className="no-print sticky top-0 z-30 flex h-16 items-center gap-3 bg-accent px-6 text-white shadow-[0_1px_0_rgba(0,0,0,0.08)]">
+    <header className="no-print sticky top-0 z-30 flex h-16 items-center gap-2 bg-accent px-3 text-white shadow-[0_1px_0_rgba(0,0,0,0.08)] sm:gap-3 sm:px-6">
+      <button
+        type="button"
+        onClick={onMenuClick}
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] text-white hover:bg-white/10 lg:hidden"
+        title="Open menu"
+      >
+        <Menu className="h-5 w-5" />
+      </button>
+
       <div className="flex shrink-0 items-center gap-2.5">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-primary text-white">
           <Droplets className="h-4.5 w-4.5" />
         </div>
-        <div className="hidden leading-tight sm:block">
+        <div className="hidden leading-tight xl:block">
           <p className="text-sm font-bold tracking-wide">ESSAR</p>
           <p className="truncate text-[11px] text-white/55">CORPORATION · Mechanical Seals &amp; Pumps</p>
         </div>
@@ -72,20 +82,28 @@ export function TopBar() {
       <button
         type="button"
         onClick={() => setSearchOpen(true)}
-        className="ml-4 flex h-9 w-full max-w-sm items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 text-sm text-white/70 transition-colors hover:border-white/30 hover:bg-white/15"
+        className="ml-2 hidden h-9 min-w-[140px] max-w-[200px] flex-1 items-center gap-2 overflow-hidden rounded-full border border-white/15 bg-white/10 px-3 text-sm text-white/70 transition-colors hover:border-white/30 hover:bg-white/15 sm:ml-4 sm:flex lg:max-w-sm"
+      >
+        <Search className="h-4 w-4 shrink-0" />
+        <span className="flex-1 truncate whitespace-nowrap text-left">Search SO, invoice, customer…</span>
+        <kbd className="hidden shrink-0 rounded border border-white/20 bg-white/10 px-1.5 py-0.5 text-[10px] text-white/70 lg:inline-block">⌘K</kbd>
+      </button>
+      <button
+        type="button"
+        onClick={() => setSearchOpen(true)}
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white hover:bg-white/10 sm:hidden"
+        title="Search"
       >
         <Search className="h-4 w-4" />
-        <span className="flex-1 text-left">Search SO, invoice, customer…</span>
-        <kbd className="rounded border border-white/20 bg-white/10 px-1.5 py-0.5 text-[10px] text-white/70">⌘K</kbd>
       </button>
       <GlobalSearch open={searchOpen} onOpenChange={setSearchOpen} />
 
-      <div className="ml-auto flex items-center gap-2">
+      <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button size="sm">
+            <Button size="sm" className="px-2.5 sm:px-4">
               <Plus className="h-4 w-4" />
-              Create
+              <span className="hidden sm:inline">Create</span>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
@@ -145,11 +163,12 @@ export function TopBar() {
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" size="sm" className="gap-1.5 border-white/25 bg-white/5 text-white hover:bg-white/15">
-              <Badge variant="accent" className="bg-white/15 text-white">
+            <Button variant="outline" size="icon" className="gap-1.5 border-white/25 bg-white/5 text-white hover:bg-white/15 md:h-10 md:w-auto md:px-3">
+              <UserCog className="h-4 w-4 md:hidden" />
+              <Badge variant="accent" className="hidden bg-white/15 text-white md:inline-flex">
                 {ROLE_LABELS[currentUser.role]}
               </Badge>
-              <ChevronDown className="h-3.5 w-3.5" />
+              <ChevronDown className="hidden h-3.5 w-3.5 md:block" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-64">
