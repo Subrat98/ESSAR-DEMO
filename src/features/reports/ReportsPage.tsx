@@ -18,12 +18,12 @@ function ReportCard({ title, subtitle, headers, rows, filename, children }: { ti
   return (
     <Card>
       <CardContent className="p-0">
-        <div className="flex items-center justify-between border-b border-border px-5 py-3">
-          <div>
-            <h3 className="text-sm font-semibold text-text">{title}</h3>
-            {subtitle && <p className="text-xs text-text-muted">{subtitle}</p>}
+        <div className="flex flex-col gap-2 border-b border-border px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <h3 className="truncate text-sm font-semibold text-text">{title}</h3>
+            {subtitle && <p className="truncate text-xs text-text-muted">{subtitle}</p>}
           </div>
-          <div className="flex gap-2">
+          <div className="flex shrink-0 gap-2">
             <Button size="sm" variant="secondary" onClick={() => exportToExcel(filename, title.slice(0, 31), rows.map((r) => Object.fromEntries(headers.map((h, i) => [h, r[i]]))))}>
               <FileSpreadsheet className="h-4 w-4" /> Excel
             </Button>
@@ -33,6 +33,7 @@ function ReportCard({ title, subtitle, headers, rows, filename, children }: { ti
           </div>
         </div>
         {children ?? (
+          <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="bg-surface-muted text-xs uppercase tracking-wide text-text-muted">
               <tr>
@@ -62,6 +63,7 @@ function ReportCard({ title, subtitle, headers, rows, filename, children }: { ti
               )}
             </tbody>
           </table>
+          </div>
         )}
       </CardContent>
     </Card>
@@ -181,6 +183,7 @@ export function ReportsPage() {
           rows={dash.pendingSupplierOrders.map((p) => [p.number, p.vendor, formatDate(p.expectedDeliveryDate)])}
           filename="supplier-pending-orders"
         >
+          <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="bg-surface-muted text-xs uppercase tracking-wide text-text-muted">
               <tr>
@@ -206,6 +209,7 @@ export function ReportsPage() {
               )}
             </tbody>
           </table>
+          </div>
         </ReportCard>
         <ReportCard title="Attendance" subtitle={`Month of ${formatDate(to)}`} headers={["Employee", "Present", "Absent", "Leave"]} rows={attendanceReport} filename="attendance-report" />
       </div>

@@ -222,15 +222,15 @@ export function CustomerDetailPage() {
             <div className="flex flex-col gap-2">
               {documents.map((so) => (
                 <Card key={so.id}>
-                  <CardContent className="flex items-center justify-between py-3">
-                    <div className="flex items-center gap-2">
-                      <FileText className="h-4 w-4 text-primary" />
-                      <div>
-                        <p className="text-sm font-medium text-text">{so.customerPoFile!.name}</p>
-                        <p className="text-xs text-text-muted">Attached to {so.number}</p>
+                  <CardContent className="flex items-center justify-between gap-3 py-3">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <FileText className="h-4 w-4 shrink-0 text-primary" />
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium text-text">{so.customerPoFile!.name}</p>
+                        <p className="truncate text-xs text-text-muted">Attached to {so.number}</p>
                       </div>
                     </div>
-                    <a href={so.customerPoFile!.dataUrl} download={so.customerPoFile!.name}>
+                    <a href={so.customerPoFile!.dataUrl} download={so.customerPoFile!.name} className="shrink-0">
                       <Button variant="ghost" size="icon">
                         <Download className="h-4 w-4" />
                       </Button>

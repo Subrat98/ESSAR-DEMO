@@ -116,6 +116,7 @@ export function BankReconciliationPage() {
           {!loaded ? (
             <p className="px-5 py-8 text-center text-sm text-text-muted">Loading statement...</p>
           ) : (
+            <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="bg-surface-muted text-xs uppercase tracking-wide text-text-muted">
                 <tr>
@@ -156,6 +157,7 @@ export function BankReconciliationPage() {
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </CardContent>
       </Card>

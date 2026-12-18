@@ -1,7 +1,6 @@
 import {
   Bell,
   ChevronDown,
-  Droplets,
   FileText,
   LogOut,
   Menu,
@@ -69,20 +68,10 @@ export function TopBar({ onMenuClick }: { onMenuClick: () => void }) {
         <Menu className="h-5 w-5" />
       </button>
 
-      <div className="flex shrink-0 items-center gap-2.5">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-primary text-white">
-          <Droplets className="h-4.5 w-4.5" />
-        </div>
-        <div className="hidden leading-tight xl:block">
-          <p className="text-sm font-bold tracking-wide">ESSAR</p>
-          <p className="truncate text-[11px] text-white/55">CORPORATION · Mechanical Seals &amp; Pumps</p>
-        </div>
-      </div>
-
       <button
         type="button"
         onClick={() => setSearchOpen(true)}
-        className="ml-2 hidden h-9 min-w-[140px] max-w-[200px] flex-1 items-center gap-2 overflow-hidden rounded-full border border-white/15 bg-white/10 px-3 text-sm text-white/70 transition-colors hover:border-white/30 hover:bg-white/15 sm:ml-4 sm:flex lg:max-w-sm"
+        className="hidden h-9 min-w-[140px] max-w-[200px] flex-1 items-center gap-2 overflow-hidden rounded-full border border-white/15 bg-white/10 px-3 text-sm text-white/70 transition-colors hover:border-white/30 hover:bg-white/15 sm:flex lg:max-w-md xl:max-w-lg 2xl:max-w-xl"
       >
         <Search className="h-4 w-4 shrink-0" />
         <span className="flex-1 truncate whitespace-nowrap text-left">Search SO, invoice, customer…</span>
@@ -185,14 +174,37 @@ export function TopBar({ onMenuClick }: { onMenuClick: () => void }) {
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button className="flex items-center gap-2 rounded-full">
-              <Avatar className="h-8 w-8">
-                <AvatarFallback style={{ backgroundColor: currentUser.avatarColor }}>{initials(currentUser.name)}</AvatarFallback>
-              </Avatar>
+            <button className="flex items-center gap-2 rounded-full py-1 pl-1 pr-1.5 transition-colors hover:bg-white/10 md:pr-2.5">
+              <span className="relative inline-flex shrink-0">
+                <Avatar className="h-9 w-9 ring-2 ring-white/25">
+                  <AvatarFallback style={{ backgroundColor: currentUser.avatarColor }} className="font-bold">
+                    {initials(currentUser.name)}
+                  </AvatarFallback>
+                </Avatar>
+                <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-accent bg-success" title="Online" />
+              </span>
+              <span className="hidden leading-tight text-left md:block">
+                <span className="block max-w-[110px] truncate text-[13px] font-semibold text-white">{currentUser.name.split(" ")[0]}</span>
+                <span className="block text-[11px] text-white/55">{ROLE_LABELS[currentUser.role]}</span>
+              </span>
+              <ChevronDown className="hidden h-3.5 w-3.5 shrink-0 text-white/60 md:block" />
             </button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuLabel>{currentUser.name}</DropdownMenuLabel>
+          <DropdownMenuContent align="end" className="w-64">
+            <div className="flex items-center gap-3 px-2 py-2.5">
+              <Avatar className="h-11 w-11 ring-2 ring-primary-soft">
+                <AvatarFallback style={{ backgroundColor: currentUser.avatarColor }} className="text-sm font-bold">
+                  {initials(currentUser.name)}
+                </AvatarFallback>
+              </Avatar>
+              <div className="min-w-0 leading-tight">
+                <p className="truncate text-sm font-semibold text-text">{currentUser.name}</p>
+                <p className="truncate text-xs text-text-muted">{currentUser.email}</p>
+                <Badge variant="accent" className="mt-1">
+                  {ROLE_LABELS[currentUser.role]}
+                </Badge>
+              </div>
+            </div>
             <DropdownMenuSeparator />
             <DropdownMenuItem onSelect={() => navigate("/settings")}>
               <Settings className="h-4 w-4" /> Settings

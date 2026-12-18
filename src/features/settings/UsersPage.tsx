@@ -68,7 +68,7 @@ export function UsersPage() {
         }
       />
 
-      <div className="overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface">
+      <div className="overflow-x-auto rounded-[var(--radius-card)] border border-border bg-surface">
         <table className="w-full text-sm">
           <thead className="bg-surface-muted text-xs uppercase tracking-wide text-text-muted">
             <tr>

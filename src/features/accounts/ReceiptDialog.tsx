@@ -149,7 +149,7 @@ export function ReceiptDialog({
             ) : outstandingInvoices.length === 0 ? (
               <p className="text-sm text-text-muted">No outstanding invoices for this customer.</p>
             ) : (
-              <div className="overflow-hidden rounded-[var(--radius-card)] border border-border">
+              <div className="overflow-x-auto rounded-[var(--radius-card)] border border-border">
                 <table className="w-full text-sm">
                   <thead className="bg-success-soft/40 text-xs uppercase tracking-wide text-text-muted">
                     <tr>

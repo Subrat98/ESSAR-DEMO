@@ -71,14 +71,14 @@ export function DispatchListPage() {
               {materialReady.map((so) => {
                 const customer = customers.find((c) => c.id === so.customerId)
                 return (
-                  <div key={so.id} className="flex items-center justify-between px-5 py-3">
-                    <div>
-                      <button className="font-semibold text-primary hover:underline" onClick={() => navigate(`/sales-orders/${so.id}`)}>
+                  <div key={so.id} className="flex flex-col gap-2 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="min-w-0">
+                      <button className="truncate font-semibold text-primary hover:underline" onClick={() => navigate(`/sales-orders/${so.id}`)}>
                         {so.number}
                       </button>
-                      <p className="text-xs text-text-muted">{customer?.name}</p>
+                      <p className="truncate text-xs text-text-muted">{customer?.name}</p>
                     </div>
-                    <Button size="sm" onClick={() => setDispatchFor(so)}>
+                    <Button size="sm" className="shrink-0 self-start sm:self-auto" onClick={() => setDispatchFor(so)}>
                       <Truck className="h-4 w-4" /> Create Dispatch
                     </Button>
                   </div>

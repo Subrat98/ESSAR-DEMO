@@ -380,16 +380,16 @@ function LinkedCard({ icon, title, rows, emptyLabel }: { icon: ReactNode; title:
         ) : (
           <div className="divide-y divide-border">
             {rows.map((row) => (
-              <div key={row.id} className="flex items-center justify-between px-5 py-3">
-                <div>
-                  <p className="text-sm font-semibold text-text">{row.label}</p>
-                  <p className="text-xs text-text-muted">{row.sub}</p>
+              <div key={row.id} className="flex flex-col gap-2 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-text">{row.label}</p>
+                  <p className="truncate text-xs text-text-muted">{row.sub}</p>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex shrink-0 flex-wrap items-center gap-3">
                   {row.amount !== undefined && <span className="text-sm font-medium text-text">{formatINR(row.amount, false)}</span>}
                   {row.badge}
                   {row.onOpen && (
-                    <Button size="sm" variant="ghost" onClick={row.onOpen}>
+                    <Button size="sm" variant="ghost" className="shrink-0" onClick={row.onOpen}>
                       Open
                     </Button>
                   )}

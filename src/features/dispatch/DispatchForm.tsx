@@ -77,7 +77,7 @@ export function DispatchForm({ open, onOpenChange, salesOrder }: { open: boolean
           </section>
 
           <SectionCard icon={Package} color="warning" title="Quantities to Dispatch (partial dispatch supported)">
-            <div className="overflow-hidden rounded-[var(--radius-card)] border border-border">
+            <div className="overflow-x-auto rounded-[var(--radius-card)] border border-border">
               <table className="w-full text-sm">
                 <thead className="bg-warning-soft/40 text-xs uppercase tracking-wide text-text-muted">
                   <tr>

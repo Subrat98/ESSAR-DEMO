@@ -125,6 +125,7 @@ export function CustomerLedgerPage() {
                 <p className={`text-lg font-bold ${statement.closingBalance > 0 ? "text-danger" : "text-success"}`}>{formatINR(statement.closingBalance, false)}</p>
               </div>
             </div>
+            <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="bg-surface-muted text-xs uppercase tracking-wide text-text-muted">
                 <tr>
@@ -160,6 +161,7 @@ export function CustomerLedgerPage() {
                 )}
               </tbody>
             </table>
+            </div>
           </CardContent>
         </Card>
       )}

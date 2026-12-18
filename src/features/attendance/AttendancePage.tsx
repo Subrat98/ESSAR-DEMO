@@ -203,7 +203,7 @@ export function AttendancePage() {
                 Export
               </Button>
           </CardHeader>
-          <CardContent className="p-0">
+          <CardContent className="overflow-x-auto p-0">
             <table className="w-full text-sm">
               <thead className="bg-success-soft/40 text-xs uppercase tracking-wide text-text-muted">
                 <tr>
