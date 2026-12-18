@@ -18,6 +18,28 @@ const SECTION_DOT_CLASSES: Record<string, string> = {
   Settings: "bg-info",
 }
 
+const SECTION_GROUP_CLASSES: Record<string, string> = {
+  Overview: "border-accent/15 bg-accent/[0.04]",
+  Sales: "border-primary/15 bg-primary-soft/25",
+  Orders: "border-info/15 bg-info-soft/25",
+  Purchase: "border-warning/15 bg-warning-soft/25",
+  Accounts: "border-success/15 bg-success-soft/25",
+  People: "border-accent/15 bg-accent/[0.04]",
+  Reports: "border-primary/15 bg-primary-soft/25",
+  Settings: "border-info/15 bg-info-soft/25",
+}
+
+const SECTION_ICON_CLASSES: Record<string, string> = {
+  Overview: "bg-accent/15 text-accent",
+  Sales: "bg-primary-soft text-primary",
+  Orders: "bg-info-soft text-info",
+  Purchase: "bg-warning-soft text-warning",
+  Accounts: "bg-success-soft text-success",
+  People: "bg-accent/15 text-accent",
+  Reports: "bg-primary-soft text-primary",
+  Settings: "bg-info-soft text-info",
+}
+
 function NavList({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: () => void }) {
   const currentUser = useAppStore((s) => s.users.find((u) => u.id === s.currentUserId))
   if (!currentUser) return null
@@ -27,10 +49,12 @@ function NavList({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: (
       {NAV_SECTIONS.map((section) => {
         const items = section.items.filter((item) => canAccessModule(currentUser.role, item.module))
         if (items.length === 0) return null
+        const groupClasses = SECTION_GROUP_CLASSES[section.heading] ?? "border-accent/15 bg-accent/[0.04]"
+        const iconClasses = SECTION_ICON_CLASSES[section.heading] ?? "bg-accent/15 text-accent"
         return (
-          <div key={section.heading} className="mb-4">
+          <div key={section.heading} className={cn("mb-3 rounded-[10px] border p-2", groupClasses, collapsed && "border-transparent bg-transparent p-0")}>
             {!collapsed && (
-              <p className="flex items-center gap-1.5 px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-text-muted">
+              <p className="flex items-center gap-1.5 px-1.5 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-text-muted">
                 <span className={cn("h-[5px] w-[5px] shrink-0 rounded-full", SECTION_DOT_CLASSES[section.heading] ?? "bg-accent")} />
                 {section.heading}
               </p>
@@ -58,17 +82,20 @@ function NavList({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: (
                             <TooltipTrigger asChild>
                               <span
                                 className={cn(
-                                  "flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] text-[11px] font-bold",
-                                  isActive ? "bg-white/15 text-white" : "bg-surface-muted text-text-muted",
+                                  "flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px]",
+                                  isActive ? "bg-white/15 text-white" : iconClasses,
                                 )}
                               >
-                                {item.label.slice(0, 2).toUpperCase()}
+                                <item.icon className="h-4 w-4" />
                               </span>
                             </TooltipTrigger>
                             <TooltipContent side="right">{item.label}</TooltipContent>
                           </Tooltip>
                         ) : (
-                          <span className="truncate">{item.label}</span>
+                          <>
+                            <item.icon className="h-[17px] w-[17px] shrink-0" />
+                            <span className="truncate">{item.label}</span>
+                          </>
                         )}
                       </>
                     )}
