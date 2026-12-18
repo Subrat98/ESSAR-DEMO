@@ -2,18 +2,26 @@ import {
   AlertTriangle,
   Banknote,
   Boxes,
+  CalendarCheck,
+  CalendarOff,
   ClipboardList,
+  CreditCard,
   FileSpreadsheet,
-  Loader2,
+  Landmark,
+  LineChart,
   Package,
+  PieChart,
   PlayCircle,
   Receipt,
   ShoppingCart,
+  Target,
   TrendingUp,
   Truck,
   UserCheck,
   Users,
+  UserX,
 } from "lucide-react"
+import type { LucideIcon } from "lucide-react"
 import { useNavigate } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -21,10 +29,46 @@ import { KpiCard } from "@/components/KpiCard"
 import { PageHeader } from "@/components/PageHeader"
 import { formatINR, formatINRCompact } from "@/lib/formatters"
 import { canAccessModule } from "@/lib/permissions"
+import { cn } from "@/lib/utils"
 import { useAppStore } from "@/store"
 import { EmployeePerformanceChart, GstTrendChart, Meter, RankedBarList, SalesTrendChart, SegmentedBar } from "./charts"
 import { useAlerts } from "./useAlerts"
 import { useDashboardData } from "./useDashboardData"
+
+type SectionColor = "primary" | "accent" | "success" | "warning" | "danger" | "info"
+
+const SECTION_ICON_CLASSES: Record<SectionColor, string> = {
+  primary: "bg-primary-soft text-primary",
+  accent: "bg-accent/15 text-accent",
+  success: "bg-success-soft text-success",
+  warning: "bg-warning-soft text-warning",
+  danger: "bg-danger-soft text-danger",
+  info: "bg-info-soft text-info",
+}
+
+const SECTION_BORDER_VARS: Record<SectionColor, string> = {
+  primary: "var(--color-primary)",
+  accent: "var(--color-accent)",
+  success: "var(--color-success)",
+  warning: "var(--color-warning)",
+  danger: "var(--color-danger)",
+  info: "var(--color-info)",
+}
+
+function SectionTitle({ icon: Icon, color, children }: { icon: LucideIcon; color: SectionColor; children: React.ReactNode }) {
+  return (
+    <CardTitle className="flex items-center gap-2.5">
+      <span className={cn("flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px]", SECTION_ICON_CLASSES[color])}>
+        <Icon className="h-4 w-4" />
+      </span>
+      {children}
+    </CardTitle>
+  )
+}
+
+function sectionBorder(color: SectionColor): React.CSSProperties {
+  return { borderTop: `3px solid ${SECTION_BORDER_VARS[color]}` }
+}
 
 const STATUS_LABELS: Record<string, string> = {
   order_placed: "Order Placed",
@@ -136,17 +180,17 @@ export function DashboardPage() {
           </div>
 
           <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
-            <Card className="lg:col-span-2">
+            <Card className="lg:col-span-2" style={sectionBorder("primary")}>
               <CardHeader>
-                <CardTitle>Monthly Sales</CardTitle>
+                <SectionTitle icon={LineChart} color="primary">Monthly Sales</SectionTitle>
               </CardHeader>
               <CardContent>
                 <SalesTrendChart data={data.monthlySales} lastYear={data.lastYearSales} />
               </CardContent>
             </Card>
-            <Card>
+            <Card style={sectionBorder("info")}>
               <CardHeader>
-                <CardTitle>Orders by Status</CardTitle>
+                <SectionTitle icon={PieChart} color="info">Orders by Status</SectionTitle>
               </CardHeader>
               <CardContent>
                 <RankedBarList
@@ -157,9 +201,9 @@ export function DashboardPage() {
           </div>
 
           {data.employeePerformance.length > 0 && (
-            <Card className="mb-6">
+            <Card className="mb-6" style={sectionBorder("accent")}>
               <CardHeader>
-                <CardTitle>Employee Sales vs Target (this month)</CardTitle>
+                <SectionTitle icon={Target} color="accent">Employee Sales vs Target (this month)</SectionTitle>
               </CardHeader>
               <CardContent>
                 <EmployeePerformanceChart data={data.employeePerformance} />
@@ -179,9 +223,9 @@ export function DashboardPage() {
           </div>
 
           <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <Card>
+            <Card style={sectionBorder("success")}>
               <CardHeader>
-                <CardTitle>Invoice Value — Paid / Pending / Overdue</CardTitle>
+                <SectionTitle icon={CreditCard} color="success">Invoice Value — Paid / Pending / Overdue</SectionTitle>
               </CardHeader>
               <CardContent>
                 <SegmentedBar
@@ -193,9 +237,9 @@ export function DashboardPage() {
                 />
               </CardContent>
             </Card>
-            <Card>
+            <Card style={sectionBorder("danger")}>
               <CardHeader>
-                <CardTitle>Top Outstanding Customers</CardTitle>
+                <SectionTitle icon={Users} color="danger">Top Outstanding Customers</SectionTitle>
               </CardHeader>
               <CardContent>
                 {data.outstandingByCustomer.length === 0 ? (
@@ -207,9 +251,9 @@ export function DashboardPage() {
             </Card>
           </div>
 
-          <Card className="mb-6">
+          <Card className="mb-6" style={sectionBorder("accent")}>
             <CardHeader>
-              <CardTitle>GST — Output vs Input</CardTitle>
+              <SectionTitle icon={Landmark} color="accent">GST — Output vs Input</SectionTitle>
             </CardHeader>
             <CardContent>
               <GstTrendChart data={data.gstSummary} />
@@ -233,9 +277,9 @@ export function DashboardPage() {
           </div>
 
           <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <Card>
+            <Card style={sectionBorder("primary")}>
               <CardHeader>
-                <CardTitle>Purchase Orders by Status</CardTitle>
+                <SectionTitle icon={ClipboardList} color="primary">Purchase Orders by Status</SectionTitle>
               </CardHeader>
               <CardContent>
                 <RankedBarList
@@ -245,9 +289,9 @@ export function DashboardPage() {
                 />
               </CardContent>
             </Card>
-            <Card>
+            <Card style={sectionBorder("warning")}>
               <CardHeader>
-                <CardTitle>Pending Supplier Orders</CardTitle>
+                <SectionTitle icon={Truck} color="warning">Pending Supplier Orders</SectionTitle>
               </CardHeader>
               <CardContent className="flex flex-col gap-2">
                 {data.pendingSupplierOrders.length === 0 ? (
@@ -274,22 +318,22 @@ export function DashboardPage() {
       )}
 
       {showAttendance && (
-        <Card>
+        <Card style={sectionBorder("success")}>
           <CardHeader>
-            <CardTitle>Attendance</CardTitle>
+            <SectionTitle icon={CalendarCheck} color="success">Attendance</SectionTitle>
           </CardHeader>
           <CardContent className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            <div className="flex gap-6">
+            <div className="flex flex-wrap gap-6">
               <div className="flex items-center gap-2">
                 <UserCheck className="h-4 w-4 text-success" />
                 <span className="text-sm text-text">{data.attendanceToday.present} Present</span>
               </div>
               <div className="flex items-center gap-2">
-                <Loader2 className="h-4 w-4 text-warning" />
+                <CalendarOff className="h-4 w-4 text-warning" />
                 <span className="text-sm text-text">{data.attendanceToday.leave} On Leave</span>
               </div>
               <div className="flex items-center gap-2">
-                <Truck className="h-4 w-4 text-danger" />
+                <UserX className="h-4 w-4 text-danger" />
                 <span className="text-sm text-text">{data.attendanceToday.absent} Absent</span>
               </div>
             </div>

@@ -47,7 +47,7 @@ import type {
 } from "../../types"
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
-const TODAY = new Date("2026-12-17T00:00:00")
+const TODAY = new Date("2026-12-18T00:00:00")
 
 // --- Deterministic PRNG (mulberry32) ----------------------------------------
 
@@ -61,7 +61,7 @@ function mulberry32(seed: number) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296
   }
 }
-const rng = mulberry32(20261217)
+const rng = mulberry32(20261218)
 
 function randInt(min: number, max: number): number {
   return Math.floor(rng() * (max - min + 1)) + min
@@ -94,8 +94,19 @@ function addMonths(date: Date, months: number): Date {
   d.setMonth(d.getMonth() + months)
   return d
 }
+function clampToToday(date: Date): Date {
+  return date > TODAY ? new Date(TODAY) : date
+}
 function iso(date: Date): string {
-  return date.toISOString().slice(0, 10)
+  // Build the LOCAL calendar date, not toISOString()'s UTC conversion — every date here is
+  // constructed as a local-midnight Date (via addDays/addMonths/setDate), and in a positive
+  // UTC-offset timezone like IST, toISOString() shifts it back a full calendar day (local
+  // midnight Dec 18 IST becomes "2026-12-17T18:30:00.000Z"). That silently dated everything
+  // in the dataset one day earlier than intended, including "today" itself.
+  const y = date.getFullYear()
+  const m = String(date.getMonth() + 1).padStart(2, "0")
+  const d = String(date.getDate()).padStart(2, "0")
+  return `${y}-${m}-${d}`
 }
 function round2(n: number): number {
   return Math.round((n + Number.EPSILON) * 100) / 100
@@ -394,8 +405,17 @@ const START = addMonths(TODAY, -MONTHS_OF_HISTORY)
 
 const QUOTATIONS_TARGET = 62
 for (let i = 0; i < QUOTATIONS_TARGET; i++) {
-  const monthOffset = randInt(0, MONTHS_OF_HISTORY - 1)
-  const date = addDays(addMonths(START, monthOffset), randInt(0, 27))
+  // Include the current (in-progress) month too — without this, the loop only ever
+  // reaches one full month before TODAY, and the month everyone actually opens the
+  // dashboard in always reads zero quotations/orders/invoices.
+  const monthOffset = randInt(0, MONTHS_OF_HISTORY)
+  const isCurrentMonth = monthOffset === MONTHS_OF_HISTORY
+  // addMonths(START, monthOffset) keeps START's day-of-month (same as TODAY's), so for the
+  // current month it lands on TODAY itself — anchor to day 1 of the month instead, or every
+  // date drawn here would fall after TODAY.
+  const monthStart = isCurrentMonth ? new Date(TODAY.getFullYear(), TODAY.getMonth(), 1) : addMonths(START, monthOffset)
+  const dayCap = isCurrentMonth ? Math.max(0, TODAY.getDate() - 3) : 27
+  const date = addDays(monthStart, randInt(0, dayCap))
   const ageDays = Math.floor((TODAY.getTime() - date.getTime()) / 86400000)
   const employee = pick(salesPeople)
   const customer = pick(customers)
@@ -464,11 +484,19 @@ const materialProgressionByAge = (ageDays: number): MaterialStatus => {
   ])
 }
 
-function createSalesOrder(customerId: string, quotationId: string | undefined, employeeId: string, items: LineItem[], poDate: Date): SalesOrder {
+function createSalesOrder(
+  customerId: string,
+  quotationId: string | undefined,
+  employeeId: string,
+  items: LineItem[],
+  poDate: Date,
+  opts?: { forceStatus?: MaterialStatus; stepDays?: [number, number] },
+): SalesOrder {
   const poValue = itemsValue(items, customerId)
   const expectedDelivery = addDays(poDate, randInt(20, 40))
   const ageDays = Math.floor((TODAY.getTime() - poDate.getTime()) / 86400000)
-  const materialStatus = materialProgressionByAge(ageDays)
+  const materialStatus = opts?.forceStatus ?? materialProgressionByAge(ageDays)
+  const [stepMin, stepMax] = opts?.stepDays ?? [4, 10]
 
   const statusLog: MaterialStatusLogEntry[] = [
     { id: id("msl"), status: "order_placed", date: iso(poDate), userId: employeeId, remarks: "Customer PO approved, Sales Order generated." },
@@ -477,7 +505,7 @@ function createSalesOrder(customerId: string, quotationId: string | undefined, e
   const targetIndex = progression.indexOf(materialStatus)
   let cursor = poDate
   for (let i = 0; i <= targetIndex; i++) {
-    cursor = addDays(cursor, randInt(4, 10))
+    cursor = addDays(cursor, randInt(stepMin, stepMax))
     statusLog.push({
       id: id("msl"),
       status: progression[i],
@@ -529,7 +557,8 @@ function createSalesOrder(customerId: string, quotationId: string | undefined, e
 
 for (const q of wonQuotations) {
   if (salesOrders.length >= SO_TARGET) break
-  const poDate = addDays(new Date(q.date), randInt(3, 10))
+  const rawPoDate = addDays(new Date(q.date), randInt(3, 10))
+  const poDate = rawPoDate > TODAY ? TODAY : rawPoDate
   const so = createSalesOrder(q.customerId, q.id, q.ownerEmployeeId, q.items, poDate)
   q.convertedToSalesOrderId = so.id
 }
@@ -545,6 +574,21 @@ while (salesOrders.length < SO_TARGET) {
   const poDate = addDays(addMonths(START, monthOffset), dayCap)
   const customer = pick(customers)
   createSalesOrder(customer.id, undefined, customer.assignedEmployeeId, makeLineItems(randInt(1, 4)), poDate)
+}
+
+// Fast-tracked orders dated early in the current (in-progress) month, forced through to
+// "dispatched" with compressed status-log steps. The organic age-based progression above
+// can never reach "dispatched" this early in a month that has only just started, which would
+// otherwise leave the dashboard's headline "Sales this month" KPI reading ₹0 whenever the
+// app is opened before the month's usual order-to-dispatch lag has had time to play out.
+const CURRENT_MONTH_TOPUP = 5
+for (let i = 0; i < CURRENT_MONTH_TOPUP; i++) {
+  const poDate = new Date(TODAY.getFullYear(), TODAY.getMonth(), randInt(1, 4))
+  const customer = pick(customers)
+  createSalesOrder(customer.id, undefined, customer.assignedEmployeeId, makeLineItems(randInt(1, 4)), poDate, {
+    forceStatus: "dispatched",
+    stepDays: [2, 4],
+  })
 }
 
 // --- Vendor Purchase Orders, linked to most Sales Orders --------------------------
@@ -578,19 +622,20 @@ for (const so of salesOrders) {
   audit(pick(purchaseEmployees).id, "Purchase", "create", po.id, po.number, `Vendor PO ${po.number} raised on ${vendor.name}, linked to ${so.number}`, orderDate)
 
   if (chance(0.25) && (status === "received" || status === "closed")) {
+    const dnDate = clampToToday(addDays(expected, 3))
     const dn: DebitNote = {
       id: id("dn"),
-      number: genNumber("debit_note", addDays(expected, 3)),
+      number: genNumber("debit_note", dnDate),
       vendorId: vendor.id,
       purchaseOrderId: po.id,
-      date: iso(addDays(expected, 3)),
+      date: iso(dnDate),
       reason: pick(["rate_difference", "rejected_material", "short_supply"]),
       amount: round2(randFloat(2000, 25000)),
       remarks: "Adjustment against vendor PO per inspection report.",
-      createdAt: addDays(expected, 3).toISOString(),
+      createdAt: dnDate.toISOString(),
     }
     debitNotes.push(dn)
-    audit(pick(purchaseEmployees).id, "Purchase", "create", dn.id, dn.number, `Debit Note ${dn.number} raised on ${vendor.name}`, addDays(expected, 3))
+    audit(pick(purchaseEmployees).id, "Purchase", "create", dn.id, dn.number, `Debit Note ${dn.number} raised on ${vendor.name}`, dnDate)
   }
 }
 
@@ -623,7 +668,7 @@ for (const so of salesOrders) {
   audit(dispatchLog.userId, "Dispatch", "create", dispatch.id, dispatch.number, `${partial ? "Partial dispatch" : "Dispatch"} recorded for ${so.number}`, dispatchDate)
 
   if (partial) {
-    const balanceDate = addDays(dispatchDate, randInt(5, 12))
+    const balanceDate = clampToToday(addDays(dispatchDate, randInt(5, 12)))
     const balanceItems = so.items.map((it) => ({
       productId: it.productId,
       description: it.description,
@@ -677,7 +722,7 @@ for (const so of salesOrders) {
   const dispatchForSo = dispatches.filter((d) => d.salesOrderId === so.id).sort((a, b) => a.dispatchDate.localeCompare(b.dispatchDate))
   if (dispatchForSo.length === 0) continue
   const lastDispatch = dispatchForSo[dispatchForSo.length - 1]
-  const tiDate = addDays(new Date(lastDispatch.dispatchDate), randInt(0, 2))
+  const tiDate = clampToToday(addDays(new Date(lastDispatch.dispatchDate), randInt(0, 2)))
   const customer = customers.find((c) => c.id === so.customerId)!
   const totals = computeTotals(so.items, COMPANY.state, customer.billingAddress.state)
   const ti: Invoice = {
@@ -723,7 +768,7 @@ for (const inv of taxInvoices) {
 for (const inv of taxInvoices) {
   if (reservedUnpaidIds.has(inv.id)) continue
   if (!chance(0.12)) continue
-  const date = addDays(new Date(inv.date), randInt(3, 15))
+  const date = clampToToday(addDays(new Date(inv.date), randInt(3, 15)))
   const amount = round2(inv.totals.grandTotal * randFloat(0.03, 0.08))
   const cn: CreditNote = {
     id: id("cn"),
@@ -786,7 +831,7 @@ for (const [custId, custInvoices] of invoicesByCustomer) {
       const outstanding = currentOutstanding(inv)
       if (outstanding > 1) {
         const partAmount = round2(outstanding * randFloat(0.3, 0.6))
-        makeReceipt(addDays(new Date(inv.date), randInt(5, 20)), [{ invoiceId: inv.id, amount: partAmount }])
+        makeReceipt(clampToToday(addDays(new Date(inv.date), randInt(5, 20))), [{ invoiceId: inv.id, amount: partAmount }])
       }
       continue
     }
@@ -798,7 +843,7 @@ for (const [custId, custInvoices] of invoicesByCustomer) {
 
     const outstanding = currentOutstanding(inv)
     if (outstanding <= 1) continue
-    const firstPaymentDate = addDays(new Date(inv.date), randInt(5, 20))
+    const firstPaymentDate = clampToToday(addDays(new Date(inv.date), randInt(5, 20)))
     const splitPayment = chance(0.35) && outstanding > 20000
 
     if (splitPayment) {
@@ -807,7 +852,7 @@ for (const [custId, custInvoices] of invoicesByCustomer) {
       if (chance(0.7)) {
         const remaining = round2(currentOutstanding(inv))
         if (remaining > 1) {
-          const secondDate = addDays(firstPaymentDate, randInt(7, 20))
+          const secondDate = clampToToday(addDays(firstPaymentDate, randInt(7, 20)))
           // Occasionally the balance receipt also tops up the next invoice for the same customer — demonstrates multi-invoice allocation.
           const nextInv = sorted[i + 1]
           if (nextInv && chance(0.25) && currentOutstanding(nextInv) > 0) {

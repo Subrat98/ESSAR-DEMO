@@ -39,6 +39,19 @@ const VALUE_POINTS = [
   { icon: ShieldCheck, text: "Role-based access for Sales, Accounts and Purchase teams" },
 ]
 
+// Rising bubbles — a nod to fluid transmission: small droplets drifting upward through the panel.
+const BUBBLES = [
+  { left: "6%", size: 7, duration: 10, delay: 0 },
+  { left: "16%", size: 4, duration: 13, delay: 2.2 },
+  { left: "27%", size: 9, duration: 11.5, delay: 0.8 },
+  { left: "41%", size: 5, duration: 14, delay: 3.6 },
+  { left: "55%", size: 6, duration: 9.5, delay: 1.4 },
+  { left: "68%", size: 10, duration: 15, delay: 4.4 },
+  { left: "78%", size: 5, duration: 12, delay: 2.8 },
+  { left: "88%", size: 7, duration: 10.5, delay: 0.4 },
+  { left: "95%", size: 4, duration: 13.5, delay: 5.2 },
+]
+
 const containerStagger = {
   hidden: {},
   show: { transition: { staggerChildren: 0.09, delayChildren: 0.15 } },
@@ -85,40 +98,86 @@ export function LoginPage() {
       <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0B3D91] via-[#0C3680] to-[#081F4D] p-10 text-white lg:flex">
         {/* ambient glow orbs */}
         <motion.div
-          className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-primary/25 blur-3xl"
+          className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#2DD4BF]/25 blur-3xl"
           animate={reduceMotion ? undefined : { x: [0, 30, 0], y: [0, 20, 0] }}
           transition={floatTransition(9)}
         />
         <motion.div
-          className="pointer-events-none absolute -bottom-32 -right-16 h-96 w-96 rounded-full bg-white/10 blur-3xl"
+          className="pointer-events-none absolute -bottom-32 -right-16 h-96 w-96 rounded-full bg-[#FCA5A5]/20 blur-3xl"
           animate={reduceMotion ? undefined : { x: [0, -20, 0], y: [0, -30, 0] }}
           transition={floatTransition(11, 0.5)}
         />
+        <motion.div
+          className="pointer-events-none absolute right-1/3 top-1/2 h-64 w-64 rounded-full bg-white/10 blur-3xl"
+          animate={reduceMotion ? undefined : { x: [0, 16, 0], y: [0, -18, 0] }}
+          transition={floatTransition(13, 1.2)}
+        />
 
-        <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.12]" viewBox="0 0 400 800" fill="none">
-          <path d="M-20 100 Q 100 150 200 100 T 420 100" stroke="white" strokeWidth="2" />
-          <path d="M-20 250 Q 100 300 200 250 T 420 250" stroke="white" strokeWidth="2" />
-          <path d="M-20 400 Q 100 450 200 400 T 420 400" stroke="white" strokeWidth="2" />
-          <path d="M-20 550 Q 100 600 200 550 T 420 550" stroke="white" strokeWidth="2" />
-          <path d="M-20 700 Q 100 750 200 700 T 420 700" stroke="white" strokeWidth="2" />
-          <circle cx="340" cy="140" r="90" stroke="white" strokeWidth="1.5" />
-          <circle cx="60" cy="620" r="70" stroke="white" strokeWidth="1.5" />
+        {/* flowing wave-line pattern — each line drifts independently, like fluid in motion */}
+        <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.16]" viewBox="0 0 400 800" fill="none">
+          {[100, 250, 400, 550, 700].map((y, i) => (
+            <motion.path
+              key={y}
+              d={`M-20 ${y} Q 100 ${y + 50} 200 ${y} T 420 ${y}`}
+              stroke="white"
+              strokeWidth="2"
+              animate={reduceMotion ? undefined : { x: [0, 14, 0], opacity: [0.6, 1, 0.6] }}
+              transition={floatTransition(8 + i * 1.3, i * 0.6)}
+            />
+          ))}
+          <motion.circle
+            cx="340"
+            cy="140"
+            r="90"
+            stroke="white"
+            strokeWidth="1.5"
+            animate={reduceMotion ? undefined : { scale: [1, 1.06, 1] }}
+            transition={floatTransition(10)}
+          />
+          <motion.circle
+            cx="60"
+            cy="620"
+            r="70"
+            stroke="white"
+            strokeWidth="1.5"
+            animate={reduceMotion ? undefined : { scale: [1, 1.08, 1] }}
+            transition={floatTransition(9, 1)}
+          />
         </svg>
+
+        {/* rising bubbles — fluid-transmission motif */}
+        {!reduceMotion &&
+          BUBBLES.map((b, i) => (
+            <motion.div
+              key={i}
+              className="pointer-events-none absolute bottom-0 rounded-full bg-white/25"
+              style={{ left: b.left, width: b.size, height: b.size }}
+              animate={{ y: [0, -820], opacity: [0, 0.8, 0.8, 0] }}
+              transition={{ duration: b.duration, delay: b.delay, repeat: Infinity, ease: "linear" }}
+            />
+          ))}
 
         {/* decorative floating product icons */}
         <motion.div
-          className="pointer-events-none absolute right-16 top-28 text-white/10"
+          className="pointer-events-none absolute right-16 top-28 text-white/15"
           animate={reduceMotion ? undefined : { y: [0, -14, 0] }}
           transition={floatTransition(6)}
         >
           <Gauge className="h-16 w-16" />
         </motion.div>
         <motion.div
-          className="pointer-events-none absolute bottom-40 right-28 text-white/10"
+          className="pointer-events-none absolute bottom-40 right-28 text-[#FCA5A5]/20"
           animate={reduceMotion ? undefined : { y: [0, 12, 0] }}
           transition={floatTransition(7, 1)}
         >
           <Droplets className="h-12 w-12" />
+        </motion.div>
+        <motion.div
+          className="pointer-events-none absolute left-1/3 top-1/2 text-white/10"
+          animate={reduceMotion ? undefined : { y: [0, -10, 0], rotate: [0, 6, 0] }}
+          transition={floatTransition(8, 2)}
+        >
+          <Boxes className="h-10 w-10" />
         </motion.div>
 
         <motion.div
@@ -131,12 +190,14 @@ export function LoginPage() {
             initial={{ scale: 0.6, rotate: -12, opacity: 0 }}
             animate={{ scale: 1, rotate: 0, opacity: 1 }}
             transition={{ duration: 0.5, ease: "easeOut", delay: 0.1 }}
-            className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-white/15 shadow-[0_0_0_1px_rgba(255,255,255,0.15)]"
+            className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-gradient-to-br from-[#2DD4BF]/60 to-white/10 shadow-[0_0_0_1px_rgba(255,255,255,0.2)]"
           >
             <Droplets className="h-5 w-5" />
           </motion.div>
           <div className="leading-tight">
-            <span className="block text-lg font-semibold tracking-wide">ESSAR CORPORATION</span>
+            <span className="block text-lg font-bold tracking-wide">
+              ESSAR <span className="bg-gradient-to-r from-[#FCA5A5] to-[#2DD4BF] bg-clip-text text-transparent">CORPORATION</span>
+            </span>
             <span className="block text-[11px] font-medium uppercase tracking-[0.18em] text-white/55">Industrial Engineering</span>
           </div>
         </motion.div>
@@ -144,7 +205,7 @@ export function LoginPage() {
         <motion.div variants={containerStagger} initial="hidden" animate="show" className="relative">
           <motion.p variants={itemUp} className="text-[34px] font-bold leading-[1.15] tracking-tight">
             Efficiency in{" "}
-            <span className="bg-gradient-to-r from-[#FCA5A5] to-primary bg-clip-text text-transparent">Fluid Transmission</span>
+            <span className="bg-gradient-to-r from-[#FCA5A5] to-[#2DD4BF] bg-clip-text text-transparent">Fluid Transmission</span>
           </motion.p>
           <motion.p variants={itemUp} className="mt-3 max-w-md text-sm text-white/70">
             Mechanical Seals, Centrifugal Pumps &amp; Pump Spares — Sales, Orders, Accounts and Purchase in one simple system.
@@ -152,8 +213,8 @@ export function LoginPage() {
           <motion.ul variants={containerStagger} className="mt-9 flex flex-col gap-3.5">
             {VALUE_POINTS.map(({ icon: Icon, text }) => (
               <motion.li key={text} variants={itemUp} className="flex items-start gap-3 text-sm text-white/85">
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] bg-white/10 ring-1 ring-white/15">
-                  <Icon className="h-3.5 w-3.5 text-primary" />
+                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] bg-[#2DD4BF]/15 ring-1 ring-[#2DD4BF]/30">
+                  <Icon className="h-3.5 w-3.5 text-[#2DD4BF]" />
                 </span>
                 <span className="pt-1">{text}</span>
               </motion.li>

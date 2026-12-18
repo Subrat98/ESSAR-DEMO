@@ -146,7 +146,9 @@ export function useDashboardData() {
     })
 
     // --- Attendance today + monthly % ---
-    const todayStr = today.toISOString().slice(0, 10)
+    // Local calendar date, not toISOString()'s UTC conversion — in a positive UTC-offset
+    // timezone (e.g. IST), slicing toISOString() can roll back to the previous day.
+    const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`
     const todayRecords = attendance.filter((a) => a.date === todayStr)
     const attendanceToday = {
       present: todayRecords.filter((a) => a.status === "present" || a.status === "wfh").length,
