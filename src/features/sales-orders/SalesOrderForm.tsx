@@ -1,4 +1,5 @@
 import { format } from "date-fns"
+import { ClipboardList, ListChecks } from "lucide-react"
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { toast } from "sonner"
@@ -7,8 +8,9 @@ import { FileUpload } from "@/components/FileUpload"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Sheet, SheetBody, SheetContent, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { Sheet, SheetBody, SheetContent, SheetFooter, SheetHeaderTinted } from "@/components/ui/sheet"
 import { LineItemsEditor } from "@/components/LineItemsEditor"
+import { SectionTitle } from "@/components/SectionHeading"
 import { TotalsSummaryCard } from "@/components/TotalsSummaryCard"
 import { useAppStore } from "@/store"
 import type { LineItem, UploadedFile } from "@/types"
@@ -64,12 +66,10 @@ export function SalesOrderForm({ open, onOpenChange }: { open: boolean; onOpenCh
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent size="lg">
-        <SheetHeader>
-          <SheetTitle>New Sales Order</SheetTitle>
-        </SheetHeader>
-        <SheetBody className="flex flex-col gap-6">
-          <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <SheetContent size="full">
+        <SheetHeaderTinted icon={ClipboardList} title="New Sales Order" />
+        <SheetBody className="mx-auto flex w-full max-w-5xl flex-col gap-6">
+          <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div className="flex flex-col gap-1.5">
               <Label required>Customer</Label>
               <Select value={customerId} onValueChange={setCustomerId}>
@@ -119,8 +119,10 @@ export function SalesOrderForm({ open, onOpenChange }: { open: boolean; onOpenCh
           </section>
 
           <section>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-text-muted">Line Items</p>
-            <LineItemsEditor items={items} onChange={setItems} />
+            <SectionTitle icon={ListChecks} color="primary">Line Items</SectionTitle>
+            <div className="mt-3">
+              <LineItemsEditor items={items} onChange={setItems} />
+            </div>
           </section>
 
           {customer && items.length > 0 && <TotalsSummaryCard items={items} companyState={company.state} customerState={customer.billingAddress.state} />}

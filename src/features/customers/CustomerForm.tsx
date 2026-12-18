@@ -1,4 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod"
+import { CreditCard, MapPin, Phone, Users as UsersIcon } from "lucide-react"
 import { useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
@@ -6,7 +7,8 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Sheet, SheetBody, SheetContent, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { Sheet, SheetBody, SheetContent, SheetFooter, SheetHeaderTinted } from "@/components/ui/sheet"
+import { SectionCard } from "@/components/SectionHeading"
 import { INDIAN_STATES } from "@/types"
 import type { Customer } from "@/types"
 import { useAppStore } from "@/store"
@@ -119,14 +121,12 @@ export function CustomerForm({ open, onOpenChange, customer }: { open: boolean; 
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent size="lg">
+      <SheetContent size="full">
         <form onSubmit={handleSubmit(onSubmit)} className="flex h-full flex-col">
-          <SheetHeader>
-            <SheetTitle>{customer ? "Edit Customer" : "New Customer"}</SheetTitle>
-          </SheetHeader>
-          <SheetBody className="flex flex-col gap-6">
-            <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="sm:col-span-2 flex flex-col gap-1.5">
+          <SheetHeaderTinted icon={UsersIcon} title={customer ? "Edit Customer" : "New Customer"} />
+          <SheetBody className="mx-auto flex w-full max-w-5xl flex-col gap-6">
+            <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="lg:col-span-3 flex flex-col gap-1.5">
                 <Label required>Customer Name</Label>
                 <Input {...register("name")} placeholder="e.g. Krishna Sugar Mills Ltd" />
                 {formState.errors.name && <p className="text-xs text-danger">{formState.errors.name.message}</p>}
@@ -161,8 +161,7 @@ export function CustomerForm({ open, onOpenChange, customer }: { open: boolean; 
               </div>
             </section>
 
-            <section className="rounded-[var(--radius-card)] border border-border p-4">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-text-muted">Billing Address</p>
+            <SectionCard icon={MapPin} color="info" title="Billing Address">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2 flex flex-col gap-1.5">
                   <Label required>Address</Label>
@@ -195,10 +194,9 @@ export function CustomerForm({ open, onOpenChange, customer }: { open: boolean; 
               <p className="mt-2 text-xs text-text-muted">
                 Same state as ESSAR (Maharashtra) applies CGST+SGST; any other state applies IGST.
               </p>
-            </section>
+            </SectionCard>
 
-            <section className="rounded-[var(--radius-card)] border border-border p-4">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-text-muted">Contact Person</p>
+            <SectionCard icon={Phone} color="success" title="Contact Person">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="flex flex-col gap-1.5">
                   <Label required>Name</Label>
@@ -213,10 +211,9 @@ export function CustomerForm({ open, onOpenChange, customer }: { open: boolean; 
                   <Input {...register("contactEmail")} type="email" />
                 </div>
               </div>
-            </section>
+            </SectionCard>
 
-            <section className="rounded-[var(--radius-card)] border border-border p-4">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-text-muted">Credit Terms</p>
+            <SectionCard icon={CreditCard} color="warning" title="Credit Terms">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="flex flex-col gap-1.5">
                   <Label required>Credit Days</Label>
@@ -227,7 +224,7 @@ export function CustomerForm({ open, onOpenChange, customer }: { open: boolean; 
                   <Input {...register("creditLimit", { valueAsNumber: true })} type="number" />
                 </div>
               </div>
-            </section>
+            </SectionCard>
           </SheetBody>
           <SheetFooter>
             <Button type="button" variant="secondary" onClick={() => onOpenChange(false)}>

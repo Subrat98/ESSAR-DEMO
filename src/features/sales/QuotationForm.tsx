@@ -1,13 +1,15 @@
 import { addDays, format } from "date-fns"
+import { FileText, ListChecks, ScrollText } from "lucide-react"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Sheet, SheetBody, SheetContent, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { Sheet, SheetBody, SheetContent, SheetFooter, SheetHeaderTinted } from "@/components/ui/sheet"
 import { Textarea } from "@/components/ui/textarea"
 import { LineItemsEditor } from "@/components/LineItemsEditor"
+import { SectionCard, SectionTitle } from "@/components/SectionHeading"
 import { TotalsSummaryCard } from "@/components/TotalsSummaryCard"
 import { useAppStore } from "@/store"
 import type { LineItem, Quotation } from "@/types"
@@ -68,12 +70,10 @@ export function QuotationForm({ open, onOpenChange, quotation }: { open: boolean
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent size="lg">
-        <SheetHeader>
-          <SheetTitle>{quotation ? `Edit Quotation ${quotation.number}` : "New Quotation"}</SheetTitle>
-        </SheetHeader>
-        <SheetBody className="flex flex-col gap-6">
-          <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <SheetContent size="full">
+        <SheetHeaderTinted icon={FileText} title={quotation ? `Edit Quotation ${quotation.number}` : "New Quotation"} />
+        <SheetBody className="mx-auto flex w-full max-w-5xl flex-col gap-6">
+          <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="flex flex-col gap-1.5">
               <Label required>Customer</Label>
               <Select value={customerId} onValueChange={setCustomerId}>
@@ -115,18 +115,19 @@ export function QuotationForm({ open, onOpenChange, quotation }: { open: boolean
           </section>
 
           <section>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-text-muted">Line Items</p>
-            <LineItemsEditor items={items} onChange={setItems} />
+            <SectionTitle icon={ListChecks} color="primary">Line Items</SectionTitle>
+            <div className="mt-3">
+              <LineItemsEditor items={items} onChange={setItems} />
+            </div>
           </section>
 
           {customer && items.length > 0 && (
             <TotalsSummaryCard items={items} companyState={company.state} customerState={customer.billingAddress.state} />
           )}
 
-          <section className="flex flex-col gap-1.5">
-            <Label>Terms & Conditions</Label>
-            <Textarea value={terms} onChange={(e) => setTerms(e.target.value)} rows={3} />
-          </section>
+          <SectionCard icon={ScrollText} color="accent" title="Terms & Conditions">
+            <Textarea value={terms} onChange={(e) => setTerms(e.target.value)} rows={3} className="bg-surface" />
+          </SectionCard>
         </SheetBody>
         <SheetFooter>
           <Button variant="secondary" onClick={() => onOpenChange(false)}>

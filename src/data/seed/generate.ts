@@ -949,9 +949,9 @@ const FOLLOWUP_NOTES = [
   "Annual maintenance contract renewal discussion.",
 ]
 for (const customer of customers) {
-  const count = randInt(2, 5)
+  const count = randInt(5, 11)
   for (let i = 0; i < count; i++) {
-    const date = addDays(TODAY, -randInt(1, 170))
+    const date = addDays(TODAY, -randInt(1, 440))
     const hasNext = chance(0.4)
     followUps.push({
       id: id("fu"),

@@ -1,5 +1,5 @@
 import type { ColumnDef } from "@tanstack/react-table"
-import { Copy, MoreHorizontal, Plus, Repeat } from "lucide-react"
+import { AlarmClock, CheckCircle2, Copy, FileText, MoreHorizontal, Plus, Repeat, TrendingUp } from "lucide-react"
 import { useMemo, useState } from "react"
 import { useNavigate, useSearchParams } from "react-router-dom"
 import { Button } from "@/components/ui/button"
@@ -12,11 +12,12 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { DataTable } from "@/components/DataTable"
+import { KpiCard } from "@/components/KpiCard"
 import { PageHeader } from "@/components/PageHeader"
 import { StatusBadge } from "@/components/StatusBadge"
 import { computeTotals } from "@/lib/gst"
 import { exportToExcel } from "@/lib/exporters"
-import { formatDate, formatINR } from "@/lib/formatters"
+import { formatDate, formatINR, formatINRCompact } from "@/lib/formatters"
 import { isOwnScopeRole } from "@/lib/permissions"
 import { useAppStore } from "@/store"
 import type { Quotation, QuotationStatus } from "@/types"
@@ -54,6 +55,21 @@ export function QuotationsListPage() {
       return { ...q, customerName: customer?.name ?? "—", employeeName: users.find((u) => u.id === q.ownerEmployeeId)?.name ?? "—", value }
     })
   }, [quotations, customers, users, company, currentUser])
+
+  const summary = useMemo(() => {
+    const now = new Date()
+    const in7Days = new Date(Date.now() + 7 * 86400000)
+    const openValue = rows.filter((r) => r.status === "draft" || r.status === "sent" || r.status === "negotiation").reduce((sum, r) => sum + r.value, 0)
+    const wonThisMonth = rows
+      .filter((r) => r.status === "won" && new Date(r.date).getMonth() === now.getMonth() && new Date(r.date).getFullYear() === now.getFullYear())
+      .reduce((sum, r) => sum + r.value, 0)
+    const expiringSoon = rows.filter((r) => {
+      if (r.status === "won" || r.status === "lost" || r.status === "expired") return false
+      const validTill = new Date(r.validTill)
+      return validTill >= now && validTill <= in7Days
+    }).length
+    return { total: rows.length, openValue, wonThisMonth, expiringSoon }
+  }, [rows])
 
   const columns: ColumnDef<Row, unknown>[] = [
     {
@@ -129,6 +145,14 @@ export function QuotationsListPage() {
           </Button>
         }
       />
+
+      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <KpiCard label="Total Quotations" value={summary.total} icon={FileText} color="primary" />
+        <KpiCard label="Open Pipeline Value" value={summary.openValue} format={(n) => formatINRCompact(n)} icon={TrendingUp} color="info" />
+        <KpiCard label="Won This Month" value={summary.wonThisMonth} format={(n) => formatINRCompact(n)} icon={CheckCircle2} color="success" />
+        <KpiCard label="Expiring in 7 Days" value={summary.expiringSoon} icon={AlarmClock} color="warning" />
+      </div>
+
       <DataTable
         columns={columns}
         data={rows}

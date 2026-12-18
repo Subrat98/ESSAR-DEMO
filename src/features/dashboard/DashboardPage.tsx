@@ -21,54 +21,18 @@ import {
   Users,
   UserX,
 } from "lucide-react"
-import type { LucideIcon } from "lucide-react"
 import { useNavigate } from "react-router-dom"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { KpiCard } from "@/components/KpiCard"
 import { PageHeader } from "@/components/PageHeader"
+import { SectionTitle, sectionBorder } from "@/components/SectionHeading"
 import { formatINR, formatINRCompact } from "@/lib/formatters"
 import { canAccessModule } from "@/lib/permissions"
-import { cn } from "@/lib/utils"
 import { useAppStore } from "@/store"
 import { EmployeePerformanceChart, GstTrendChart, Meter, RankedBarList, SalesTrendChart, SegmentedBar } from "./charts"
 import { useAlerts } from "./useAlerts"
 import { useDashboardData } from "./useDashboardData"
-
-type SectionColor = "primary" | "accent" | "success" | "warning" | "danger" | "info"
-
-const SECTION_ICON_CLASSES: Record<SectionColor, string> = {
-  primary: "bg-primary-soft text-primary",
-  accent: "bg-accent/15 text-accent",
-  success: "bg-success-soft text-success",
-  warning: "bg-warning-soft text-warning",
-  danger: "bg-danger-soft text-danger",
-  info: "bg-info-soft text-info",
-}
-
-const SECTION_BORDER_VARS: Record<SectionColor, string> = {
-  primary: "var(--color-primary)",
-  accent: "var(--color-accent)",
-  success: "var(--color-success)",
-  warning: "var(--color-warning)",
-  danger: "var(--color-danger)",
-  info: "var(--color-info)",
-}
-
-function SectionTitle({ icon: Icon, color, children }: { icon: LucideIcon; color: SectionColor; children: React.ReactNode }) {
-  return (
-    <CardTitle className="flex items-center gap-2.5">
-      <span className={cn("flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px]", SECTION_ICON_CLASSES[color])}>
-        <Icon className="h-4 w-4" />
-      </span>
-      {children}
-    </CardTitle>
-  )
-}
-
-function sectionBorder(color: SectionColor): React.CSSProperties {
-  return { borderTop: `3px solid ${SECTION_BORDER_VARS[color]}` }
-}
 
 const STATUS_LABELS: Record<string, string> = {
   order_placed: "Order Placed",

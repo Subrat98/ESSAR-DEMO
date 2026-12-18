@@ -4512,9 +4512,9 @@
       "employeeId": "usr-5",
       "type": "call",
       "notes": "Followed up on outstanding payment, promised by month-end.",
-      "date": "2026-08-15",
-      "nextFollowUpDate": "2026-03-12",
-      "createdAt": "2026-08-14T18:30:00.000Z"
+      "date": "2026-01-29",
+      "nextFollowUpDate": "2025-08-26",
+      "createdAt": "2026-01-28T18:30:00.000Z"
     },
     {
       "id": "fu-2",
@@ -4522,658 +4522,1579 @@
       "employeeId": "usr-5",
       "type": "call",
       "notes": "Followed up on outstanding payment, promised by month-end.",
-      "date": "2026-10-31",
-      "createdAt": "2026-10-30T18:30:00.000Z"
+      "date": "2026-08-17",
+      "createdAt": "2026-08-16T18:30:00.000Z"
     },
     {
       "id": "fu-3",
-      "customerId": "cust-2",
-      "employeeId": "usr-4",
-      "type": "call",
-      "notes": "Called to confirm delivery schedule for open Sales Order.",
-      "date": "2026-11-29",
-      "createdAt": "2026-11-28T18:30:00.000Z"
+      "customerId": "cust-1",
+      "employeeId": "usr-5",
+      "type": "email",
+      "notes": "Site visit completed, inspected pump installation for spare requirement.",
+      "date": "2026-07-28",
+      "nextFollowUpDate": "2026-04-20",
+      "createdAt": "2026-07-27T18:30:00.000Z"
     },
     {
       "id": "fu-4",
-      "customerId": "cust-2",
-      "employeeId": "usr-4",
-      "type": "call",
-      "notes": "Shared revised pricing after negotiation on bulk order.",
-      "date": "2026-11-22",
-      "createdAt": "2026-11-21T18:30:00.000Z"
-    },
-    {
-      "id": "fu-5",
-      "customerId": "cust-2",
-      "employeeId": "usr-4",
-      "type": "visit",
-      "notes": "Shared revised pricing after negotiation on bulk order.",
-      "date": "2026-11-11",
-      "nextFollowUpDate": "2026-10-25",
-      "createdAt": "2026-11-10T18:30:00.000Z"
-    },
-    {
-      "id": "fu-6",
-      "customerId": "cust-3",
-      "employeeId": "usr-6",
-      "type": "email",
-      "notes": "Introduced new mechanical seal range for their process line.",
-      "date": "2026-07-08",
-      "createdAt": "2026-07-07T18:30:00.000Z"
-    },
-    {
-      "id": "fu-7",
-      "customerId": "cust-3",
-      "employeeId": "usr-6",
-      "type": "email",
-      "notes": "Shared revised pricing after negotiation on bulk order.",
-      "date": "2026-10-15",
-      "createdAt": "2026-10-14T18:30:00.000Z"
-    },
-    {
-      "id": "fu-8",
-      "customerId": "cust-3",
-      "employeeId": "usr-6",
-      "type": "call",
-      "notes": "Discussed pending quotation, customer reviewing internally.",
-      "date": "2026-11-27",
-      "nextFollowUpDate": "2026-10-04",
-      "createdAt": "2026-11-26T18:30:00.000Z"
-    },
-    {
-      "id": "fu-9",
-      "customerId": "cust-4",
-      "employeeId": "usr-5",
-      "type": "email",
-      "notes": "Introduced new mechanical seal range for their process line.",
-      "date": "2026-09-18",
-      "createdAt": "2026-09-17T18:30:00.000Z"
-    },
-    {
-      "id": "fu-10",
-      "customerId": "cust-4",
-      "employeeId": "usr-5",
-      "type": "email",
-      "notes": "Shared revised pricing after negotiation on bulk order.",
-      "date": "2026-11-07",
-      "nextFollowUpDate": "2026-10-26",
-      "createdAt": "2026-11-06T18:30:00.000Z"
-    },
-    {
-      "id": "fu-11",
-      "customerId": "cust-4",
+      "customerId": "cust-1",
       "employeeId": "usr-5",
       "type": "call",
-      "notes": "Customer requested extended credit terms for next order.",
-      "date": "2026-11-10",
-      "nextFollowUpDate": "2026-09-15",
-      "createdAt": "2026-11-09T18:30:00.000Z"
-    },
-    {
-      "id": "fu-12",
-      "customerId": "cust-5",
-      "employeeId": "usr-6",
-      "type": "visit",
-      "notes": "Called to confirm delivery schedule for open Sales Order.",
-      "date": "2026-09-26",
-      "createdAt": "2026-09-25T18:30:00.000Z"
-    },
-    {
-      "id": "fu-13",
-      "customerId": "cust-5",
-      "employeeId": "usr-6",
-      "type": "email",
-      "notes": "Discussed pending quotation, customer reviewing internally.",
-      "date": "2026-09-19",
-      "nextFollowUpDate": "2026-07-28",
-      "createdAt": "2026-09-18T18:30:00.000Z"
-    },
-    {
-      "id": "fu-14",
-      "customerId": "cust-6",
-      "employeeId": "usr-4",
-      "type": "call",
-      "notes": "Site visit completed, inspected pump installation for spare requirement.",
-      "date": "2026-08-08",
-      "nextFollowUpDate": "2026-06-06",
-      "createdAt": "2026-08-07T18:30:00.000Z"
-    },
-    {
-      "id": "fu-15",
-      "customerId": "cust-6",
-      "employeeId": "usr-4",
-      "type": "call",
-      "notes": "Customer requested extended credit terms for next order.",
+      "notes": "Shared revised pricing after negotiation on bulk order.",
       "date": "2026-10-13",
-      "nextFollowUpDate": "2026-09-01",
       "createdAt": "2026-10-12T18:30:00.000Z"
     },
     {
-      "id": "fu-16",
-      "customerId": "cust-7",
-      "employeeId": "usr-3",
-      "type": "call",
-      "notes": "Discussed pending quotation, customer reviewing internally.",
-      "date": "2026-08-30",
-      "nextFollowUpDate": "2026-05-11",
-      "createdAt": "2026-08-29T18:30:00.000Z"
-    },
-    {
-      "id": "fu-17",
-      "customerId": "cust-7",
-      "employeeId": "usr-3",
-      "type": "call",
-      "notes": "Site visit completed, inspected pump installation for spare requirement.",
-      "date": "2026-11-12",
-      "nextFollowUpDate": "2026-10-04",
-      "createdAt": "2026-11-11T18:30:00.000Z"
-    },
-    {
-      "id": "fu-18",
-      "customerId": "cust-7",
-      "employeeId": "usr-3",
-      "type": "email",
-      "notes": "Introduced new mechanical seal range for their process line.",
-      "date": "2026-10-18",
-      "nextFollowUpDate": "2026-07-26",
-      "createdAt": "2026-10-17T18:30:00.000Z"
-    },
-    {
-      "id": "fu-19",
-      "customerId": "cust-8",
-      "employeeId": "usr-3",
-      "type": "call",
-      "notes": "Site visit completed, inspected pump installation for spare requirement.",
-      "date": "2026-11-26",
-      "nextFollowUpDate": "2026-07-25",
-      "createdAt": "2026-11-25T18:30:00.000Z"
-    },
-    {
-      "id": "fu-20",
-      "customerId": "cust-8",
-      "employeeId": "usr-3",
-      "type": "call",
-      "notes": "Called to confirm delivery schedule for open Sales Order.",
-      "date": "2026-12-07",
-      "createdAt": "2026-12-06T18:30:00.000Z"
-    },
-    {
-      "id": "fu-21",
-      "customerId": "cust-8",
-      "employeeId": "usr-3",
+      "id": "fu-5",
+      "customerId": "cust-1",
+      "employeeId": "usr-5",
       "type": "visit",
-      "notes": "Customer requested extended credit terms for next order.",
-      "date": "2026-10-01",
-      "createdAt": "2026-09-30T18:30:00.000Z"
+      "notes": "Shared revised pricing after negotiation on bulk order.",
+      "date": "2026-09-15",
+      "nextFollowUpDate": "2026-08-29",
+      "createdAt": "2026-09-14T18:30:00.000Z"
     },
     {
-      "id": "fu-22",
-      "customerId": "cust-8",
-      "employeeId": "usr-3",
+      "id": "fu-6",
+      "customerId": "cust-1",
+      "employeeId": "usr-5",
+      "type": "call",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2026-06-24",
+      "createdAt": "2026-06-23T18:30:00.000Z"
+    },
+    {
+      "id": "fu-7",
+      "customerId": "cust-2",
+      "employeeId": "usr-4",
+      "type": "email",
+      "notes": "Shared revised pricing after negotiation on bulk order.",
+      "date": "2026-07-06",
+      "createdAt": "2026-07-05T18:30:00.000Z"
+    },
+    {
+      "id": "fu-8",
+      "customerId": "cust-2",
+      "employeeId": "usr-4",
       "type": "call",
       "notes": "Discussed pending quotation, customer reviewing internally.",
-      "date": "2026-07-01",
-      "nextFollowUpDate": "2026-05-20",
-      "createdAt": "2026-06-30T18:30:00.000Z"
+      "date": "2026-10-26",
+      "nextFollowUpDate": "2026-09-02",
+      "createdAt": "2026-10-25T18:30:00.000Z"
     },
     {
-      "id": "fu-23",
-      "customerId": "cust-9",
-      "employeeId": "usr-5",
-      "type": "call",
-      "notes": "Introduced new mechanical seal range for their process line.",
-      "date": "2026-11-17",
-      "createdAt": "2026-11-16T18:30:00.000Z"
-    },
-    {
-      "id": "fu-24",
-      "customerId": "cust-9",
-      "employeeId": "usr-5",
-      "type": "call",
-      "notes": "Followed up on outstanding payment, promised by month-end.",
-      "date": "2026-10-24",
-      "createdAt": "2026-10-23T18:30:00.000Z"
-    },
-    {
-      "id": "fu-25",
-      "customerId": "cust-10",
-      "employeeId": "usr-3",
-      "type": "call",
-      "notes": "Customer requested extended credit terms for next order.",
-      "date": "2026-11-15",
-      "nextFollowUpDate": "2026-06-15",
-      "createdAt": "2026-11-14T18:30:00.000Z"
-    },
-    {
-      "id": "fu-26",
-      "customerId": "cust-10",
-      "employeeId": "usr-3",
-      "type": "call",
-      "notes": "Introduced new mechanical seal range for their process line.",
-      "date": "2026-09-01",
-      "nextFollowUpDate": "2026-04-24",
-      "createdAt": "2026-08-31T18:30:00.000Z"
-    },
-    {
-      "id": "fu-27",
-      "customerId": "cust-10",
-      "employeeId": "usr-3",
+      "id": "fu-9",
+      "customerId": "cust-2",
+      "employeeId": "usr-4",
       "type": "email",
       "notes": "Introduced new mechanical seal range for their process line.",
-      "date": "2026-10-17",
-      "createdAt": "2026-10-16T18:30:00.000Z"
-    },
-    {
-      "id": "fu-28",
-      "customerId": "cust-10",
-      "employeeId": "usr-3",
-      "type": "call",
-      "notes": "Called to confirm delivery schedule for open Sales Order.",
       "date": "2026-08-08",
       "createdAt": "2026-08-07T18:30:00.000Z"
     },
     {
-      "id": "fu-29",
-      "customerId": "cust-10",
-      "employeeId": "usr-3",
+      "id": "fu-10",
+      "customerId": "cust-2",
+      "employeeId": "usr-4",
       "type": "call",
-      "notes": "Followed up on outstanding payment, promised by month-end.",
-      "date": "2026-11-17",
-      "createdAt": "2026-11-16T18:30:00.000Z"
+      "notes": "Annual maintenance contract renewal discussion.",
+      "date": "2025-12-30",
+      "nextFollowUpDate": "2025-10-08",
+      "createdAt": "2025-12-29T18:30:00.000Z"
     },
     {
-      "id": "fu-30",
-      "customerId": "cust-11",
-      "employeeId": "usr-6",
+      "id": "fu-11",
+      "customerId": "cust-2",
+      "employeeId": "usr-4",
       "type": "call",
-      "notes": "Site visit completed, inspected pump installation for spare requirement.",
-      "date": "2026-09-21",
-      "createdAt": "2026-09-20T18:30:00.000Z"
+      "notes": "Shared revised pricing after negotiation on bulk order.",
+      "date": "2025-12-01",
+      "nextFollowUpDate": "2025-09-23",
+      "createdAt": "2025-11-30T18:30:00.000Z"
     },
     {
-      "id": "fu-31",
-      "customerId": "cust-11",
-      "employeeId": "usr-6",
+      "id": "fu-12",
+      "customerId": "cust-2",
+      "employeeId": "usr-4",
       "type": "call",
-      "notes": "Followed up on outstanding payment, promised by month-end.",
+      "notes": "Annual maintenance contract renewal discussion.",
+      "date": "2026-03-25",
+      "nextFollowUpDate": "2026-01-19",
+      "createdAt": "2026-03-24T18:30:00.000Z"
+    },
+    {
+      "id": "fu-13",
+      "customerId": "cust-2",
+      "employeeId": "usr-4",
+      "type": "call",
+      "notes": "Annual maintenance contract renewal discussion.",
+      "date": "2026-07-26",
+      "createdAt": "2026-07-25T18:30:00.000Z"
+    },
+    {
+      "id": "fu-14",
+      "customerId": "cust-2",
+      "employeeId": "usr-4",
+      "type": "call",
+      "notes": "Introduced new mechanical seal range for their process line.",
       "date": "2026-12-06",
       "createdAt": "2026-12-05T18:30:00.000Z"
     },
     {
-      "id": "fu-32",
-      "customerId": "cust-11",
+      "id": "fu-15",
+      "customerId": "cust-2",
+      "employeeId": "usr-4",
+      "type": "call",
+      "notes": "Customer requested extended credit terms for next order.",
+      "date": "2026-09-29",
+      "nextFollowUpDate": "2026-06-26",
+      "createdAt": "2026-09-28T18:30:00.000Z"
+    },
+    {
+      "id": "fu-16",
+      "customerId": "cust-2",
+      "employeeId": "usr-4",
+      "type": "visit",
+      "notes": "Followed up on outstanding payment, promised by month-end.",
+      "date": "2026-08-20",
+      "nextFollowUpDate": "2026-05-22",
+      "createdAt": "2026-08-19T18:30:00.000Z"
+    },
+    {
+      "id": "fu-17",
+      "customerId": "cust-3",
+      "employeeId": "usr-6",
+      "type": "call",
+      "notes": "Called to confirm delivery schedule for open Sales Order.",
+      "date": "2026-08-24",
+      "nextFollowUpDate": "2026-04-21",
+      "createdAt": "2026-08-23T18:30:00.000Z"
+    },
+    {
+      "id": "fu-18",
+      "customerId": "cust-3",
+      "employeeId": "usr-6",
+      "type": "call",
+      "notes": "Followed up on outstanding payment, promised by month-end.",
+      "date": "2026-07-07",
+      "nextFollowUpDate": "2026-03-30",
+      "createdAt": "2026-07-06T18:30:00.000Z"
+    },
+    {
+      "id": "fu-19",
+      "customerId": "cust-3",
       "employeeId": "usr-6",
       "type": "email",
+      "notes": "Shared revised pricing after negotiation on bulk order.",
+      "date": "2026-09-04",
+      "createdAt": "2026-09-03T18:30:00.000Z"
+    },
+    {
+      "id": "fu-20",
+      "customerId": "cust-3",
+      "employeeId": "usr-6",
+      "type": "call",
       "notes": "Called to confirm delivery schedule for open Sales Order.",
-      "date": "2026-09-26",
-      "nextFollowUpDate": "2026-07-07",
-      "createdAt": "2026-09-25T18:30:00.000Z"
+      "date": "2026-03-17",
+      "nextFollowUpDate": "2025-11-01",
+      "createdAt": "2026-03-16T18:30:00.000Z"
+    },
+    {
+      "id": "fu-21",
+      "customerId": "cust-3",
+      "employeeId": "usr-6",
+      "type": "call",
+      "notes": "Site visit completed, inspected pump installation for spare requirement.",
+      "date": "2026-09-15",
+      "nextFollowUpDate": "2026-05-28",
+      "createdAt": "2026-09-14T18:30:00.000Z"
+    },
+    {
+      "id": "fu-22",
+      "customerId": "cust-3",
+      "employeeId": "usr-6",
+      "type": "visit",
+      "notes": "Customer requested extended credit terms for next order.",
+      "date": "2026-05-30",
+      "createdAt": "2026-05-29T18:30:00.000Z"
+    },
+    {
+      "id": "fu-23",
+      "customerId": "cust-3",
+      "employeeId": "usr-6",
+      "type": "call",
+      "notes": "Discussed pending quotation, customer reviewing internally.",
+      "date": "2025-10-04",
+      "nextFollowUpDate": "2025-08-23",
+      "createdAt": "2025-10-03T18:30:00.000Z"
+    },
+    {
+      "id": "fu-24",
+      "customerId": "cust-3",
+      "employeeId": "usr-6",
+      "type": "call",
+      "notes": "Discussed pending quotation, customer reviewing internally.",
+      "date": "2026-10-28",
+      "nextFollowUpDate": "2026-10-01",
+      "createdAt": "2026-10-27T18:30:00.000Z"
+    },
+    {
+      "id": "fu-25",
+      "customerId": "cust-3",
+      "employeeId": "usr-6",
+      "type": "call",
+      "notes": "Followed up on outstanding payment, promised by month-end.",
+      "date": "2026-07-30",
+      "createdAt": "2026-07-29T18:30:00.000Z"
+    },
+    {
+      "id": "fu-26",
+      "customerId": "cust-4",
+      "employeeId": "usr-5",
+      "type": "call",
+      "notes": "Customer requested extended credit terms for next order.",
+      "date": "2026-09-25",
+      "nextFollowUpDate": "2026-04-25",
+      "createdAt": "2026-09-24T18:30:00.000Z"
+    },
+    {
+      "id": "fu-27",
+      "customerId": "cust-4",
+      "employeeId": "usr-5",
+      "type": "call",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2026-03-14",
+      "nextFollowUpDate": "2025-11-04",
+      "createdAt": "2026-03-13T18:30:00.000Z"
+    },
+    {
+      "id": "fu-28",
+      "customerId": "cust-4",
+      "employeeId": "usr-5",
+      "type": "email",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2026-07-12",
+      "createdAt": "2026-07-11T18:30:00.000Z"
+    },
+    {
+      "id": "fu-29",
+      "customerId": "cust-4",
+      "employeeId": "usr-5",
+      "type": "call",
+      "notes": "Called to confirm delivery schedule for open Sales Order.",
+      "date": "2026-01-12",
+      "createdAt": "2026-01-11T18:30:00.000Z"
+    },
+    {
+      "id": "fu-30",
+      "customerId": "cust-4",
+      "employeeId": "usr-5",
+      "type": "call",
+      "notes": "Followed up on outstanding payment, promised by month-end.",
+      "date": "2026-09-30",
+      "createdAt": "2026-09-29T18:30:00.000Z"
+    },
+    {
+      "id": "fu-31",
+      "customerId": "cust-4",
+      "employeeId": "usr-5",
+      "type": "visit",
+      "notes": "Shared revised pricing after negotiation on bulk order.",
+      "date": "2026-05-10",
+      "createdAt": "2026-05-09T18:30:00.000Z"
+    },
+    {
+      "id": "fu-32",
+      "customerId": "cust-4",
+      "employeeId": "usr-5",
+      "type": "call",
+      "notes": "Site visit completed, inspected pump installation for spare requirement.",
+      "date": "2026-09-29",
+      "nextFollowUpDate": "2026-08-20",
+      "createdAt": "2026-09-28T18:30:00.000Z"
     },
     {
       "id": "fu-33",
-      "customerId": "cust-11",
-      "employeeId": "usr-6",
-      "type": "visit",
+      "customerId": "cust-4",
+      "employeeId": "usr-5",
+      "type": "email",
       "notes": "Called to confirm delivery schedule for open Sales Order.",
-      "date": "2026-10-02",
-      "createdAt": "2026-10-01T18:30:00.000Z"
+      "date": "2026-05-19",
+      "nextFollowUpDate": "2026-02-27",
+      "createdAt": "2026-05-18T18:30:00.000Z"
     },
     {
       "id": "fu-34",
-      "customerId": "cust-12",
-      "employeeId": "usr-3",
-      "type": "email",
+      "customerId": "cust-4",
+      "employeeId": "usr-5",
+      "type": "visit",
       "notes": "Called to confirm delivery schedule for open Sales Order.",
-      "date": "2026-10-04",
-      "createdAt": "2026-10-03T18:30:00.000Z"
+      "date": "2026-06-03",
+      "createdAt": "2026-06-02T18:30:00.000Z"
     },
     {
       "id": "fu-35",
-      "customerId": "cust-12",
-      "employeeId": "usr-3",
-      "type": "visit",
-      "notes": "Introduced new mechanical seal range for their process line.",
-      "date": "2026-11-23",
-      "nextFollowUpDate": "2026-10-20",
-      "createdAt": "2026-11-22T18:30:00.000Z"
+      "customerId": "cust-4",
+      "employeeId": "usr-5",
+      "type": "call",
+      "notes": "Annual maintenance contract renewal discussion.",
+      "date": "2026-02-25",
+      "createdAt": "2026-02-24T18:30:00.000Z"
     },
     {
       "id": "fu-36",
-      "customerId": "cust-12",
-      "employeeId": "usr-3",
+      "customerId": "cust-5",
+      "employeeId": "usr-6",
       "type": "visit",
-      "notes": "Customer requested extended credit terms for next order.",
-      "date": "2026-08-03",
-      "nextFollowUpDate": "2026-05-23",
-      "createdAt": "2026-08-02T18:30:00.000Z"
-    },
-    {
-      "id": "fu-37",
-      "customerId": "cust-12",
-      "employeeId": "usr-3",
-      "type": "visit",
-      "notes": "Called to confirm delivery schedule for open Sales Order.",
+      "notes": "Introduced new mechanical seal range for their process line.",
       "date": "2026-10-15",
+      "nextFollowUpDate": "2026-09-11",
       "createdAt": "2026-10-14T18:30:00.000Z"
     },
     {
-      "id": "fu-38",
-      "customerId": "cust-13",
-      "employeeId": "usr-4",
-      "type": "call",
-      "notes": "Shared revised pricing after negotiation on bulk order.",
-      "date": "2026-11-04",
-      "createdAt": "2026-11-03T18:30:00.000Z"
-    },
-    {
-      "id": "fu-39",
-      "customerId": "cust-13",
-      "employeeId": "usr-4",
-      "type": "visit",
-      "notes": "Site visit completed, inspected pump installation for spare requirement.",
-      "date": "2026-09-19",
-      "createdAt": "2026-09-18T18:30:00.000Z"
-    },
-    {
-      "id": "fu-40",
-      "customerId": "cust-13",
-      "employeeId": "usr-4",
-      "type": "call",
-      "notes": "Site visit completed, inspected pump installation for spare requirement.",
-      "date": "2026-11-10",
-      "createdAt": "2026-11-09T18:30:00.000Z"
-    },
-    {
-      "id": "fu-41",
-      "customerId": "cust-14",
-      "employeeId": "usr-6",
-      "type": "email",
-      "notes": "Site visit completed, inspected pump installation for spare requirement.",
-      "date": "2026-08-28",
-      "createdAt": "2026-08-27T18:30:00.000Z"
-    },
-    {
-      "id": "fu-42",
-      "customerId": "cust-14",
+      "id": "fu-37",
+      "customerId": "cust-5",
       "employeeId": "usr-6",
       "type": "visit",
       "notes": "Customer requested extended credit terms for next order.",
-      "date": "2026-11-28",
-      "createdAt": "2026-11-27T18:30:00.000Z"
+      "date": "2025-12-29",
+      "nextFollowUpDate": "2025-10-18",
+      "createdAt": "2025-12-28T18:30:00.000Z"
+    },
+    {
+      "id": "fu-38",
+      "customerId": "cust-5",
+      "employeeId": "usr-6",
+      "type": "visit",
+      "notes": "Called to confirm delivery schedule for open Sales Order.",
+      "date": "2026-07-07",
+      "createdAt": "2026-07-06T18:30:00.000Z"
+    },
+    {
+      "id": "fu-39",
+      "customerId": "cust-5",
+      "employeeId": "usr-6",
+      "type": "visit",
+      "notes": "Discussed pending quotation, customer reviewing internally.",
+      "date": "2026-08-24",
+      "nextFollowUpDate": "2026-05-23",
+      "createdAt": "2026-08-23T18:30:00.000Z"
+    },
+    {
+      "id": "fu-40",
+      "customerId": "cust-5",
+      "employeeId": "usr-6",
+      "type": "visit",
+      "notes": "Site visit completed, inspected pump installation for spare requirement.",
+      "date": "2026-04-30",
+      "createdAt": "2026-04-29T18:30:00.000Z"
+    },
+    {
+      "id": "fu-41",
+      "customerId": "cust-5",
+      "employeeId": "usr-6",
+      "type": "call",
+      "notes": "Site visit completed, inspected pump installation for spare requirement.",
+      "date": "2026-09-12",
+      "createdAt": "2026-09-11T18:30:00.000Z"
+    },
+    {
+      "id": "fu-42",
+      "customerId": "cust-5",
+      "employeeId": "usr-6",
+      "type": "call",
+      "notes": "Annual maintenance contract renewal discussion.",
+      "date": "2026-10-13",
+      "createdAt": "2026-10-12T18:30:00.000Z"
     },
     {
       "id": "fu-43",
-      "customerId": "cust-15",
-      "employeeId": "usr-3",
-      "type": "call",
-      "notes": "Called to confirm delivery schedule for open Sales Order.",
-      "date": "2026-09-15",
-      "createdAt": "2026-09-14T18:30:00.000Z"
+      "customerId": "cust-6",
+      "employeeId": "usr-4",
+      "type": "visit",
+      "notes": "Customer requested extended credit terms for next order.",
+      "date": "2026-10-27",
+      "createdAt": "2026-10-26T18:30:00.000Z"
     },
     {
       "id": "fu-44",
-      "customerId": "cust-15",
-      "employeeId": "usr-3",
-      "type": "call",
-      "notes": "Site visit completed, inspected pump installation for spare requirement.",
-      "date": "2026-11-07",
-      "createdAt": "2026-11-06T18:30:00.000Z"
+      "customerId": "cust-6",
+      "employeeId": "usr-4",
+      "type": "visit",
+      "notes": "Called to confirm delivery schedule for open Sales Order.",
+      "date": "2026-02-09",
+      "createdAt": "2026-02-08T18:30:00.000Z"
     },
     {
       "id": "fu-45",
-      "customerId": "cust-15",
-      "employeeId": "usr-3",
-      "type": "email",
-      "notes": "Followed up on outstanding payment, promised by month-end.",
-      "date": "2026-10-22",
-      "nextFollowUpDate": "2026-06-02",
-      "createdAt": "2026-10-21T18:30:00.000Z"
+      "customerId": "cust-6",
+      "employeeId": "usr-4",
+      "type": "visit",
+      "notes": "Shared revised pricing after negotiation on bulk order.",
+      "date": "2026-08-27",
+      "nextFollowUpDate": "2026-04-30",
+      "createdAt": "2026-08-26T18:30:00.000Z"
     },
     {
       "id": "fu-46",
-      "customerId": "cust-15",
-      "employeeId": "usr-3",
-      "type": "call",
-      "notes": "Discussed pending quotation, customer reviewing internally.",
-      "date": "2026-12-14",
-      "createdAt": "2026-12-13T18:30:00.000Z"
+      "customerId": "cust-6",
+      "employeeId": "usr-4",
+      "type": "email",
+      "notes": "Followed up on outstanding payment, promised by month-end.",
+      "date": "2026-07-23",
+      "nextFollowUpDate": "2026-03-03",
+      "createdAt": "2026-07-22T18:30:00.000Z"
     },
     {
       "id": "fu-47",
-      "customerId": "cust-16",
-      "employeeId": "usr-5",
+      "customerId": "cust-6",
+      "employeeId": "usr-4",
       "type": "call",
-      "notes": "Annual maintenance contract renewal discussion.",
-      "date": "2026-11-05",
-      "createdAt": "2026-11-04T18:30:00.000Z"
+      "notes": "Discussed pending quotation, customer reviewing internally.",
+      "date": "2026-12-10",
+      "createdAt": "2026-12-09T18:30:00.000Z"
     },
     {
       "id": "fu-48",
-      "customerId": "cust-16",
-      "employeeId": "usr-5",
-      "type": "call",
-      "notes": "Shared revised pricing after negotiation on bulk order.",
-      "date": "2026-12-04",
-      "createdAt": "2026-12-03T18:30:00.000Z"
+      "customerId": "cust-6",
+      "employeeId": "usr-4",
+      "type": "email",
+      "notes": "Called to confirm delivery schedule for open Sales Order.",
+      "date": "2026-01-25",
+      "nextFollowUpDate": "2026-01-23",
+      "createdAt": "2026-01-24T18:30:00.000Z"
     },
     {
       "id": "fu-49",
-      "customerId": "cust-16",
-      "employeeId": "usr-5",
-      "type": "visit",
-      "notes": "Annual maintenance contract renewal discussion.",
-      "date": "2026-10-20",
-      "createdAt": "2026-10-19T18:30:00.000Z"
+      "customerId": "cust-7",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Called to confirm delivery schedule for open Sales Order.",
+      "date": "2026-04-09",
+      "nextFollowUpDate": "2026-02-23",
+      "createdAt": "2026-04-08T18:30:00.000Z"
     },
     {
       "id": "fu-50",
-      "customerId": "cust-16",
-      "employeeId": "usr-5",
-      "type": "visit",
-      "notes": "Followed up on outstanding payment, promised by month-end.",
-      "date": "2026-10-30",
-      "createdAt": "2026-10-29T18:30:00.000Z"
+      "customerId": "cust-7",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Customer requested extended credit terms for next order.",
+      "date": "2026-02-09",
+      "createdAt": "2026-02-08T18:30:00.000Z"
     },
     {
       "id": "fu-51",
-      "customerId": "cust-17",
-      "employeeId": "usr-3",
-      "type": "call",
-      "notes": "Shared revised pricing after negotiation on bulk order.",
-      "date": "2026-10-17",
-      "createdAt": "2026-10-16T18:30:00.000Z"
-    },
-    {
-      "id": "fu-52",
-      "customerId": "cust-17",
-      "employeeId": "usr-3",
-      "type": "visit",
-      "notes": "Followed up on outstanding payment, promised by month-end.",
-      "date": "2026-08-13",
-      "nextFollowUpDate": "2026-08-02",
-      "createdAt": "2026-08-12T18:30:00.000Z"
-    },
-    {
-      "id": "fu-53",
-      "customerId": "cust-17",
-      "employeeId": "usr-3",
-      "type": "call",
-      "notes": "Discussed pending quotation, customer reviewing internally.",
-      "date": "2026-09-28",
-      "createdAt": "2026-09-27T18:30:00.000Z"
-    },
-    {
-      "id": "fu-54",
-      "customerId": "cust-17",
+      "customerId": "cust-7",
       "employeeId": "usr-3",
       "type": "email",
       "notes": "Called to confirm delivery schedule for open Sales Order.",
-      "date": "2026-11-10",
-      "createdAt": "2026-11-09T18:30:00.000Z"
+      "date": "2026-03-04",
+      "createdAt": "2026-03-03T18:30:00.000Z"
     },
     {
-      "id": "fu-55",
-      "customerId": "cust-17",
+      "id": "fu-52",
+      "customerId": "cust-7",
       "employeeId": "usr-3",
-      "type": "visit",
-      "notes": "Site visit completed, inspected pump installation for spare requirement.",
-      "date": "2026-08-15",
-      "createdAt": "2026-08-14T18:30:00.000Z"
+      "type": "call",
+      "notes": "Followed up on outstanding payment, promised by month-end.",
+      "date": "2025-11-10",
+      "nextFollowUpDate": "2025-07-22",
+      "createdAt": "2025-11-09T18:30:00.000Z"
     },
     {
-      "id": "fu-56",
-      "customerId": "cust-18",
+      "id": "fu-53",
+      "customerId": "cust-7",
       "employeeId": "usr-3",
       "type": "email",
       "notes": "Shared revised pricing after negotiation on bulk order.",
-      "date": "2026-07-02",
-      "createdAt": "2026-07-01T18:30:00.000Z"
+      "date": "2026-02-17",
+      "createdAt": "2026-02-16T18:30:00.000Z"
     },
     {
-      "id": "fu-57",
-      "customerId": "cust-18",
-      "employeeId": "usr-3",
-      "type": "call",
-      "notes": "Annual maintenance contract renewal discussion.",
-      "date": "2026-11-04",
-      "nextFollowUpDate": "2026-10-24",
-      "createdAt": "2026-11-03T18:30:00.000Z"
-    },
-    {
-      "id": "fu-58",
-      "customerId": "cust-18",
-      "employeeId": "usr-3",
-      "type": "visit",
-      "notes": "Followed up on outstanding payment, promised by month-end.",
-      "date": "2026-07-27",
-      "createdAt": "2026-07-26T18:30:00.000Z"
-    },
-    {
-      "id": "fu-59",
-      "customerId": "cust-19",
-      "employeeId": "usr-3",
-      "type": "call",
-      "notes": "Discussed pending quotation, customer reviewing internally.",
-      "date": "2026-11-02",
-      "nextFollowUpDate": "2026-09-26",
-      "createdAt": "2026-11-01T18:30:00.000Z"
-    },
-    {
-      "id": "fu-60",
-      "customerId": "cust-19",
-      "employeeId": "usr-3",
-      "type": "visit",
-      "notes": "Site visit completed, inspected pump installation for spare requirement.",
-      "date": "2026-09-15",
-      "nextFollowUpDate": "2026-07-20",
-      "createdAt": "2026-09-14T18:30:00.000Z"
-    },
-    {
-      "id": "fu-61",
-      "customerId": "cust-19",
-      "employeeId": "usr-3",
-      "type": "call",
-      "notes": "Followed up on outstanding payment, promised by month-end.",
-      "date": "2026-07-04",
-      "createdAt": "2026-07-03T18:30:00.000Z"
-    },
-    {
-      "id": "fu-62",
-      "customerId": "cust-19",
-      "employeeId": "usr-3",
-      "type": "call",
-      "notes": "Annual maintenance contract renewal discussion.",
-      "date": "2026-10-11",
-      "createdAt": "2026-10-10T18:30:00.000Z"
-    },
-    {
-      "id": "fu-63",
-      "customerId": "cust-20",
-      "employeeId": "usr-6",
-      "type": "email",
-      "notes": "Site visit completed, inspected pump installation for spare requirement.",
-      "date": "2026-11-05",
-      "nextFollowUpDate": "2026-09-11",
-      "createdAt": "2026-11-04T18:30:00.000Z"
-    },
-    {
-      "id": "fu-64",
-      "customerId": "cust-20",
-      "employeeId": "usr-6",
-      "type": "call",
-      "notes": "Discussed pending quotation, customer reviewing internally.",
-      "date": "2026-09-10",
-      "createdAt": "2026-09-09T18:30:00.000Z"
-    },
-    {
-      "id": "fu-65",
-      "customerId": "cust-20",
-      "employeeId": "usr-6",
-      "type": "visit",
-      "notes": "Annual maintenance contract renewal discussion.",
-      "date": "2026-07-05",
-      "createdAt": "2026-07-04T18:30:00.000Z"
-    },
-    {
-      "id": "fu-66",
-      "customerId": "cust-20",
-      "employeeId": "usr-6",
-      "type": "call",
-      "notes": "Discussed pending quotation, customer reviewing internally.",
-      "date": "2026-11-20",
-      "nextFollowUpDate": "2026-11-04",
-      "createdAt": "2026-11-19T18:30:00.000Z"
-    },
-    {
-      "id": "fu-67",
+      "id": "fu-54",
       "customerId": "cust-8",
       "employeeId": "usr-3",
       "type": "call",
-      "notes": "Scheduled follow-up on recent quotation / outstanding payment.",
-      "date": "2026-12-13",
-      "nextFollowUpDate": "2026-12-19",
-      "createdAt": "2026-12-15T18:30:00.000Z"
+      "notes": "Shared revised pricing after negotiation on bulk order.",
+      "date": "2026-09-21",
+      "nextFollowUpDate": "2026-08-21",
+      "createdAt": "2026-09-20T18:30:00.000Z"
+    },
+    {
+      "id": "fu-55",
+      "customerId": "cust-8",
+      "employeeId": "usr-3",
+      "type": "visit",
+      "notes": "Customer requested extended credit terms for next order.",
+      "date": "2026-07-29",
+      "createdAt": "2026-07-28T18:30:00.000Z"
+    },
+    {
+      "id": "fu-56",
+      "customerId": "cust-8",
+      "employeeId": "usr-3",
+      "type": "email",
+      "notes": "Customer requested extended credit terms for next order.",
+      "date": "2026-09-26",
+      "nextFollowUpDate": "2026-09-27",
+      "createdAt": "2026-09-25T18:30:00.000Z"
+    },
+    {
+      "id": "fu-57",
+      "customerId": "cust-8",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Shared revised pricing after negotiation on bulk order.",
+      "date": "2026-06-14",
+      "nextFollowUpDate": "2026-06-18",
+      "createdAt": "2026-06-13T18:30:00.000Z"
+    },
+    {
+      "id": "fu-58",
+      "customerId": "cust-8",
+      "employeeId": "usr-3",
+      "type": "visit",
+      "notes": "Followed up on outstanding payment, promised by month-end.",
+      "date": "2025-11-29",
+      "createdAt": "2025-11-28T18:30:00.000Z"
+    },
+    {
+      "id": "fu-59",
+      "customerId": "cust-8",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Discussed pending quotation, customer reviewing internally.",
+      "date": "2026-02-26",
+      "createdAt": "2026-02-25T18:30:00.000Z"
+    },
+    {
+      "id": "fu-60",
+      "customerId": "cust-8",
+      "employeeId": "usr-3",
+      "type": "visit",
+      "notes": "Customer requested extended credit terms for next order.",
+      "date": "2026-07-31",
+      "nextFollowUpDate": "2026-03-15",
+      "createdAt": "2026-07-30T18:30:00.000Z"
+    },
+    {
+      "id": "fu-61",
+      "customerId": "cust-8",
+      "employeeId": "usr-3",
+      "type": "visit",
+      "notes": "Annual maintenance contract renewal discussion.",
+      "date": "2026-04-16",
+      "nextFollowUpDate": "2026-02-04",
+      "createdAt": "2026-04-15T18:30:00.000Z"
+    },
+    {
+      "id": "fu-62",
+      "customerId": "cust-8",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Followed up on outstanding payment, promised by month-end.",
+      "date": "2026-11-16",
+      "createdAt": "2026-11-15T18:30:00.000Z"
+    },
+    {
+      "id": "fu-63",
+      "customerId": "cust-8",
+      "employeeId": "usr-3",
+      "type": "visit",
+      "notes": "Called to confirm delivery schedule for open Sales Order.",
+      "date": "2026-10-29",
+      "createdAt": "2026-10-28T18:30:00.000Z"
+    },
+    {
+      "id": "fu-64",
+      "customerId": "cust-8",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Customer requested extended credit terms for next order.",
+      "date": "2026-08-30",
+      "createdAt": "2026-08-29T18:30:00.000Z"
+    },
+    {
+      "id": "fu-65",
+      "customerId": "cust-9",
+      "employeeId": "usr-5",
+      "type": "call",
+      "notes": "Annual maintenance contract renewal discussion.",
+      "date": "2026-04-06",
+      "nextFollowUpDate": "2026-02-18",
+      "createdAt": "2026-04-05T18:30:00.000Z"
+    },
+    {
+      "id": "fu-66",
+      "customerId": "cust-9",
+      "employeeId": "usr-5",
+      "type": "call",
+      "notes": "Discussed pending quotation, customer reviewing internally.",
+      "date": "2026-02-02",
+      "createdAt": "2026-02-01T18:30:00.000Z"
+    },
+    {
+      "id": "fu-67",
+      "customerId": "cust-9",
+      "employeeId": "usr-5",
+      "type": "email",
+      "notes": "Called to confirm delivery schedule for open Sales Order.",
+      "date": "2026-10-02",
+      "nextFollowUpDate": "2026-10-02",
+      "createdAt": "2026-10-01T18:30:00.000Z"
     },
     {
       "id": "fu-68",
-      "customerId": "cust-13",
-      "employeeId": "usr-4",
-      "type": "call",
-      "notes": "Scheduled follow-up on recent quotation / outstanding payment.",
-      "date": "2026-12-13",
-      "nextFollowUpDate": "2026-12-18",
-      "createdAt": "2026-12-13T18:30:00.000Z"
+      "customerId": "cust-9",
+      "employeeId": "usr-5",
+      "type": "visit",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2026-07-22",
+      "nextFollowUpDate": "2026-03-10",
+      "createdAt": "2026-07-21T18:30:00.000Z"
     },
     {
       "id": "fu-69",
       "customerId": "cust-9",
       "employeeId": "usr-5",
+      "type": "visit",
+      "notes": "Customer requested extended credit terms for next order.",
+      "date": "2026-02-28",
+      "createdAt": "2026-02-27T18:30:00.000Z"
+    },
+    {
+      "id": "fu-70",
+      "customerId": "cust-9",
+      "employeeId": "usr-5",
+      "type": "email",
+      "notes": "Shared revised pricing after negotiation on bulk order.",
+      "date": "2025-10-06",
+      "nextFollowUpDate": "2025-07-19",
+      "createdAt": "2025-10-05T18:30:00.000Z"
+    },
+    {
+      "id": "fu-71",
+      "customerId": "cust-9",
+      "employeeId": "usr-5",
+      "type": "call",
+      "notes": "Customer requested extended credit terms for next order.",
+      "date": "2026-10-12",
+      "createdAt": "2026-10-11T18:30:00.000Z"
+    },
+    {
+      "id": "fu-72",
+      "customerId": "cust-9",
+      "employeeId": "usr-5",
+      "type": "email",
+      "notes": "Shared revised pricing after negotiation on bulk order.",
+      "date": "2026-10-11",
+      "createdAt": "2026-10-10T18:30:00.000Z"
+    },
+    {
+      "id": "fu-73",
+      "customerId": "cust-9",
+      "employeeId": "usr-5",
+      "type": "email",
+      "notes": "Annual maintenance contract renewal discussion.",
+      "date": "2026-05-13",
+      "nextFollowUpDate": "2026-04-21",
+      "createdAt": "2026-05-12T18:30:00.000Z"
+    },
+    {
+      "id": "fu-74",
+      "customerId": "cust-10",
+      "employeeId": "usr-3",
+      "type": "email",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2026-05-04",
+      "createdAt": "2026-05-03T18:30:00.000Z"
+    },
+    {
+      "id": "fu-75",
+      "customerId": "cust-10",
+      "employeeId": "usr-3",
+      "type": "email",
+      "notes": "Discussed pending quotation, customer reviewing internally.",
+      "date": "2026-09-15",
+      "createdAt": "2026-09-14T18:30:00.000Z"
+    },
+    {
+      "id": "fu-76",
+      "customerId": "cust-10",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2026-05-01",
+      "createdAt": "2026-04-30T18:30:00.000Z"
+    },
+    {
+      "id": "fu-77",
+      "customerId": "cust-10",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Followed up on outstanding payment, promised by month-end.",
+      "date": "2026-06-24",
+      "createdAt": "2026-06-23T18:30:00.000Z"
+    },
+    {
+      "id": "fu-78",
+      "customerId": "cust-10",
+      "employeeId": "usr-3",
+      "type": "visit",
+      "notes": "Annual maintenance contract renewal discussion.",
+      "date": "2025-12-15",
+      "nextFollowUpDate": "2025-07-15",
+      "createdAt": "2025-12-14T18:30:00.000Z"
+    },
+    {
+      "id": "fu-79",
+      "customerId": "cust-10",
+      "employeeId": "usr-3",
+      "type": "visit",
+      "notes": "Site visit completed, inspected pump installation for spare requirement.",
+      "date": "2026-10-19",
+      "createdAt": "2026-10-18T18:30:00.000Z"
+    },
+    {
+      "id": "fu-80",
+      "customerId": "cust-10",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Followed up on outstanding payment, promised by month-end.",
+      "date": "2025-10-05",
+      "createdAt": "2025-10-04T18:30:00.000Z"
+    },
+    {
+      "id": "fu-81",
+      "customerId": "cust-11",
+      "employeeId": "usr-6",
+      "type": "email",
+      "notes": "Annual maintenance contract renewal discussion.",
+      "date": "2026-10-13",
+      "nextFollowUpDate": "2026-10-07",
+      "createdAt": "2026-10-12T18:30:00.000Z"
+    },
+    {
+      "id": "fu-82",
+      "customerId": "cust-11",
+      "employeeId": "usr-6",
+      "type": "visit",
+      "notes": "Customer requested extended credit terms for next order.",
+      "date": "2026-07-03",
+      "nextFollowUpDate": "2026-04-16",
+      "createdAt": "2026-07-02T18:30:00.000Z"
+    },
+    {
+      "id": "fu-83",
+      "customerId": "cust-11",
+      "employeeId": "usr-6",
+      "type": "call",
+      "notes": "Called to confirm delivery schedule for open Sales Order.",
+      "date": "2026-10-31",
+      "createdAt": "2026-10-30T18:30:00.000Z"
+    },
+    {
+      "id": "fu-84",
+      "customerId": "cust-11",
+      "employeeId": "usr-6",
+      "type": "email",
+      "notes": "Discussed pending quotation, customer reviewing internally.",
+      "date": "2026-03-01",
+      "nextFollowUpDate": "2025-12-10",
+      "createdAt": "2026-02-28T18:30:00.000Z"
+    },
+    {
+      "id": "fu-85",
+      "customerId": "cust-11",
+      "employeeId": "usr-6",
+      "type": "call",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2026-09-20",
+      "createdAt": "2026-09-19T18:30:00.000Z"
+    },
+    {
+      "id": "fu-86",
+      "customerId": "cust-12",
+      "employeeId": "usr-3",
+      "type": "visit",
+      "notes": "Annual maintenance contract renewal discussion.",
+      "date": "2026-11-06",
+      "createdAt": "2026-11-05T18:30:00.000Z"
+    },
+    {
+      "id": "fu-87",
+      "customerId": "cust-12",
+      "employeeId": "usr-3",
+      "type": "email",
+      "notes": "Followed up on outstanding payment, promised by month-end.",
+      "date": "2025-12-24",
+      "nextFollowUpDate": "2025-07-28",
+      "createdAt": "2025-12-23T18:30:00.000Z"
+    },
+    {
+      "id": "fu-88",
+      "customerId": "cust-12",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Site visit completed, inspected pump installation for spare requirement.",
+      "date": "2026-08-05",
+      "nextFollowUpDate": "2026-07-20",
+      "createdAt": "2026-08-04T18:30:00.000Z"
+    },
+    {
+      "id": "fu-89",
+      "customerId": "cust-12",
+      "employeeId": "usr-3",
+      "type": "email",
+      "notes": "Called to confirm delivery schedule for open Sales Order.",
+      "date": "2026-09-28",
+      "nextFollowUpDate": "2026-09-05",
+      "createdAt": "2026-09-27T18:30:00.000Z"
+    },
+    {
+      "id": "fu-90",
+      "customerId": "cust-12",
+      "employeeId": "usr-3",
+      "type": "visit",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2026-08-31",
+      "createdAt": "2026-08-30T18:30:00.000Z"
+    },
+    {
+      "id": "fu-91",
+      "customerId": "cust-12",
+      "employeeId": "usr-3",
+      "type": "email",
+      "notes": "Followed up on outstanding payment, promised by month-end.",
+      "date": "2026-10-29",
+      "nextFollowUpDate": "2026-07-08",
+      "createdAt": "2026-10-28T18:30:00.000Z"
+    },
+    {
+      "id": "fu-92",
+      "customerId": "cust-12",
+      "employeeId": "usr-3",
+      "type": "visit",
+      "notes": "Discussed pending quotation, customer reviewing internally.",
+      "date": "2026-03-23",
+      "createdAt": "2026-03-22T18:30:00.000Z"
+    },
+    {
+      "id": "fu-93",
+      "customerId": "cust-12",
+      "employeeId": "usr-3",
+      "type": "email",
+      "notes": "Site visit completed, inspected pump installation for spare requirement.",
+      "date": "2025-11-25",
+      "nextFollowUpDate": "2025-10-04",
+      "createdAt": "2025-11-24T18:30:00.000Z"
+    },
+    {
+      "id": "fu-94",
+      "customerId": "cust-12",
+      "employeeId": "usr-3",
+      "type": "email",
+      "notes": "Followed up on outstanding payment, promised by month-end.",
+      "date": "2026-03-18",
+      "nextFollowUpDate": "2025-12-27",
+      "createdAt": "2026-03-17T18:30:00.000Z"
+    },
+    {
+      "id": "fu-95",
+      "customerId": "cust-12",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2025-11-09",
+      "createdAt": "2025-11-08T18:30:00.000Z"
+    },
+    {
+      "id": "fu-96",
+      "customerId": "cust-12",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Discussed pending quotation, customer reviewing internally.",
+      "date": "2026-04-16",
+      "nextFollowUpDate": "2025-11-25",
+      "createdAt": "2026-04-15T18:30:00.000Z"
+    },
+    {
+      "id": "fu-97",
+      "customerId": "cust-13",
+      "employeeId": "usr-4",
+      "type": "visit",
+      "notes": "Called to confirm delivery schedule for open Sales Order.",
+      "date": "2026-01-16",
+      "createdAt": "2026-01-15T18:30:00.000Z"
+    },
+    {
+      "id": "fu-98",
+      "customerId": "cust-13",
+      "employeeId": "usr-4",
+      "type": "visit",
+      "notes": "Discussed pending quotation, customer reviewing internally.",
+      "date": "2026-01-24",
+      "createdAt": "2026-01-23T18:30:00.000Z"
+    },
+    {
+      "id": "fu-99",
+      "customerId": "cust-13",
+      "employeeId": "usr-4",
+      "type": "visit",
+      "notes": "Followed up on outstanding payment, promised by month-end.",
+      "date": "2026-08-05",
+      "createdAt": "2026-08-04T18:30:00.000Z"
+    },
+    {
+      "id": "fu-100",
+      "customerId": "cust-13",
+      "employeeId": "usr-4",
+      "type": "email",
+      "notes": "Customer requested extended credit terms for next order.",
+      "date": "2026-04-04",
+      "createdAt": "2026-04-03T18:30:00.000Z"
+    },
+    {
+      "id": "fu-101",
+      "customerId": "cust-13",
+      "employeeId": "usr-4",
+      "type": "visit",
+      "notes": "Customer requested extended credit terms for next order.",
+      "date": "2026-10-29",
+      "createdAt": "2026-10-28T18:30:00.000Z"
+    },
+    {
+      "id": "fu-102",
+      "customerId": "cust-13",
+      "employeeId": "usr-4",
+      "type": "call",
+      "notes": "Called to confirm delivery schedule for open Sales Order.",
+      "date": "2026-10-08",
+      "createdAt": "2026-10-07T18:30:00.000Z"
+    },
+    {
+      "id": "fu-103",
+      "customerId": "cust-13",
+      "employeeId": "usr-4",
+      "type": "email",
+      "notes": "Site visit completed, inspected pump installation for spare requirement.",
+      "date": "2026-07-28",
+      "createdAt": "2026-07-27T18:30:00.000Z"
+    },
+    {
+      "id": "fu-104",
+      "customerId": "cust-14",
+      "employeeId": "usr-6",
+      "type": "call",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2025-10-29",
+      "nextFollowUpDate": "2025-10-18",
+      "createdAt": "2025-10-28T18:30:00.000Z"
+    },
+    {
+      "id": "fu-105",
+      "customerId": "cust-14",
+      "employeeId": "usr-6",
+      "type": "visit",
+      "notes": "Site visit completed, inspected pump installation for spare requirement.",
+      "date": "2026-07-16",
+      "createdAt": "2026-07-15T18:30:00.000Z"
+    },
+    {
+      "id": "fu-106",
+      "customerId": "cust-14",
+      "employeeId": "usr-6",
+      "type": "email",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2025-11-09",
+      "createdAt": "2025-11-08T18:30:00.000Z"
+    },
+    {
+      "id": "fu-107",
+      "customerId": "cust-14",
+      "employeeId": "usr-6",
+      "type": "email",
+      "notes": "Shared revised pricing after negotiation on bulk order.",
+      "date": "2026-12-10",
+      "createdAt": "2026-12-09T18:30:00.000Z"
+    },
+    {
+      "id": "fu-108",
+      "customerId": "cust-14",
+      "employeeId": "usr-6",
+      "type": "call",
+      "notes": "Discussed pending quotation, customer reviewing internally.",
+      "date": "2026-02-06",
+      "nextFollowUpDate": "2025-11-09",
+      "createdAt": "2026-02-05T18:30:00.000Z"
+    },
+    {
+      "id": "fu-109",
+      "customerId": "cust-14",
+      "employeeId": "usr-6",
+      "type": "email",
+      "notes": "Discussed pending quotation, customer reviewing internally.",
+      "date": "2026-05-28",
+      "nextFollowUpDate": "2026-03-15",
+      "createdAt": "2026-05-27T18:30:00.000Z"
+    },
+    {
+      "id": "fu-110",
+      "customerId": "cust-14",
+      "employeeId": "usr-6",
+      "type": "call",
+      "notes": "Discussed pending quotation, customer reviewing internally.",
+      "date": "2025-10-30",
+      "nextFollowUpDate": "2025-06-20",
+      "createdAt": "2025-10-29T18:30:00.000Z"
+    },
+    {
+      "id": "fu-111",
+      "customerId": "cust-15",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Annual maintenance contract renewal discussion.",
+      "date": "2026-05-16",
+      "createdAt": "2026-05-15T18:30:00.000Z"
+    },
+    {
+      "id": "fu-112",
+      "customerId": "cust-15",
+      "employeeId": "usr-3",
+      "type": "visit",
+      "notes": "Annual maintenance contract renewal discussion.",
+      "date": "2026-09-23",
+      "createdAt": "2026-09-22T18:30:00.000Z"
+    },
+    {
+      "id": "fu-113",
+      "customerId": "cust-15",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Customer requested extended credit terms for next order.",
+      "date": "2026-05-16",
+      "createdAt": "2026-05-15T18:30:00.000Z"
+    },
+    {
+      "id": "fu-114",
+      "customerId": "cust-15",
+      "employeeId": "usr-3",
+      "type": "visit",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2026-03-11",
+      "nextFollowUpDate": "2025-10-20",
+      "createdAt": "2026-03-10T18:30:00.000Z"
+    },
+    {
+      "id": "fu-115",
+      "customerId": "cust-15",
+      "employeeId": "usr-3",
+      "type": "visit",
+      "notes": "Called to confirm delivery schedule for open Sales Order.",
+      "date": "2026-11-03",
+      "createdAt": "2026-11-02T18:30:00.000Z"
+    },
+    {
+      "id": "fu-116",
+      "customerId": "cust-15",
+      "employeeId": "usr-3",
+      "type": "visit",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2026-05-16",
+      "nextFollowUpDate": "2026-05-07",
+      "createdAt": "2026-05-15T18:30:00.000Z"
+    },
+    {
+      "id": "fu-117",
+      "customerId": "cust-16",
+      "employeeId": "usr-5",
+      "type": "visit",
+      "notes": "Called to confirm delivery schedule for open Sales Order.",
+      "date": "2026-05-28",
+      "createdAt": "2026-05-27T18:30:00.000Z"
+    },
+    {
+      "id": "fu-118",
+      "customerId": "cust-16",
+      "employeeId": "usr-5",
+      "type": "call",
+      "notes": "Followed up on outstanding payment, promised by month-end.",
+      "date": "2025-10-31",
+      "createdAt": "2025-10-30T18:30:00.000Z"
+    },
+    {
+      "id": "fu-119",
+      "customerId": "cust-16",
+      "employeeId": "usr-5",
+      "type": "call",
+      "notes": "Customer requested extended credit terms for next order.",
+      "date": "2026-08-18",
+      "nextFollowUpDate": "2026-05-02",
+      "createdAt": "2026-08-17T18:30:00.000Z"
+    },
+    {
+      "id": "fu-120",
+      "customerId": "cust-16",
+      "employeeId": "usr-5",
+      "type": "visit",
+      "notes": "Shared revised pricing after negotiation on bulk order.",
+      "date": "2025-12-29",
+      "createdAt": "2025-12-28T18:30:00.000Z"
+    },
+    {
+      "id": "fu-121",
+      "customerId": "cust-16",
+      "employeeId": "usr-5",
+      "type": "visit",
+      "notes": "Annual maintenance contract renewal discussion.",
+      "date": "2026-11-19",
+      "nextFollowUpDate": "2026-09-02",
+      "createdAt": "2026-11-18T18:30:00.000Z"
+    },
+    {
+      "id": "fu-122",
+      "customerId": "cust-16",
+      "employeeId": "usr-5",
+      "type": "email",
+      "notes": "Discussed pending quotation, customer reviewing internally.",
+      "date": "2026-03-12",
+      "nextFollowUpDate": "2026-03-12",
+      "createdAt": "2026-03-11T18:30:00.000Z"
+    },
+    {
+      "id": "fu-123",
+      "customerId": "cust-16",
+      "employeeId": "usr-5",
+      "type": "call",
+      "notes": "Discussed pending quotation, customer reviewing internally.",
+      "date": "2026-09-27",
+      "nextFollowUpDate": "2026-09-26",
+      "createdAt": "2026-09-26T18:30:00.000Z"
+    },
+    {
+      "id": "fu-124",
+      "customerId": "cust-17",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Annual maintenance contract renewal discussion.",
+      "date": "2025-12-21",
+      "nextFollowUpDate": "2025-11-13",
+      "createdAt": "2025-12-20T18:30:00.000Z"
+    },
+    {
+      "id": "fu-125",
+      "customerId": "cust-17",
+      "employeeId": "usr-3",
+      "type": "email",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2026-04-12",
+      "createdAt": "2026-04-11T18:30:00.000Z"
+    },
+    {
+      "id": "fu-126",
+      "customerId": "cust-17",
+      "employeeId": "usr-3",
+      "type": "visit",
+      "notes": "Shared revised pricing after negotiation on bulk order.",
+      "date": "2026-01-09",
+      "nextFollowUpDate": "2025-12-09",
+      "createdAt": "2026-01-08T18:30:00.000Z"
+    },
+    {
+      "id": "fu-127",
+      "customerId": "cust-17",
+      "employeeId": "usr-3",
+      "type": "visit",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2026-09-15",
+      "createdAt": "2026-09-14T18:30:00.000Z"
+    },
+    {
+      "id": "fu-128",
+      "customerId": "cust-17",
+      "employeeId": "usr-3",
+      "type": "email",
+      "notes": "Customer requested extended credit terms for next order.",
+      "date": "2026-07-07",
+      "createdAt": "2026-07-06T18:30:00.000Z"
+    },
+    {
+      "id": "fu-129",
+      "customerId": "cust-17",
+      "employeeId": "usr-3",
+      "type": "visit",
+      "notes": "Customer requested extended credit terms for next order.",
+      "date": "2026-08-29",
+      "createdAt": "2026-08-28T18:30:00.000Z"
+    },
+    {
+      "id": "fu-130",
+      "customerId": "cust-17",
+      "employeeId": "usr-3",
+      "type": "visit",
+      "notes": "Called to confirm delivery schedule for open Sales Order.",
+      "date": "2025-10-06",
+      "createdAt": "2025-10-05T18:30:00.000Z"
+    },
+    {
+      "id": "fu-131",
+      "customerId": "cust-17",
+      "employeeId": "usr-3",
+      "type": "visit",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2026-07-04",
+      "createdAt": "2026-07-03T18:30:00.000Z"
+    },
+    {
+      "id": "fu-132",
+      "customerId": "cust-17",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Annual maintenance contract renewal discussion.",
+      "date": "2026-11-11",
+      "nextFollowUpDate": "2026-06-30",
+      "createdAt": "2026-11-10T18:30:00.000Z"
+    },
+    {
+      "id": "fu-133",
+      "customerId": "cust-17",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2026-12-15",
+      "createdAt": "2026-12-14T18:30:00.000Z"
+    },
+    {
+      "id": "fu-134",
+      "customerId": "cust-18",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Discussed pending quotation, customer reviewing internally.",
+      "date": "2026-01-29",
+      "createdAt": "2026-01-28T18:30:00.000Z"
+    },
+    {
+      "id": "fu-135",
+      "customerId": "cust-18",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Discussed pending quotation, customer reviewing internally.",
+      "date": "2026-01-23",
+      "createdAt": "2026-01-22T18:30:00.000Z"
+    },
+    {
+      "id": "fu-136",
+      "customerId": "cust-18",
+      "employeeId": "usr-3",
+      "type": "email",
+      "notes": "Shared revised pricing after negotiation on bulk order.",
+      "date": "2026-10-11",
+      "createdAt": "2026-10-10T18:30:00.000Z"
+    },
+    {
+      "id": "fu-137",
+      "customerId": "cust-18",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Site visit completed, inspected pump installation for spare requirement.",
+      "date": "2025-12-30",
+      "createdAt": "2025-12-29T18:30:00.000Z"
+    },
+    {
+      "id": "fu-138",
+      "customerId": "cust-18",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Annual maintenance contract renewal discussion.",
+      "date": "2026-07-05",
+      "nextFollowUpDate": "2026-02-10",
+      "createdAt": "2026-07-04T18:30:00.000Z"
+    },
+    {
+      "id": "fu-139",
+      "customerId": "cust-18",
+      "employeeId": "usr-3",
+      "type": "email",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2026-07-22",
+      "nextFollowUpDate": "2026-04-16",
+      "createdAt": "2026-07-21T18:30:00.000Z"
+    },
+    {
+      "id": "fu-140",
+      "customerId": "cust-18",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Site visit completed, inspected pump installation for spare requirement.",
+      "date": "2026-04-12",
+      "createdAt": "2026-04-11T18:30:00.000Z"
+    },
+    {
+      "id": "fu-141",
+      "customerId": "cust-18",
+      "employeeId": "usr-3",
+      "type": "visit",
+      "notes": "Shared revised pricing after negotiation on bulk order.",
+      "date": "2026-05-08",
+      "nextFollowUpDate": "2026-05-03",
+      "createdAt": "2026-05-07T18:30:00.000Z"
+    },
+    {
+      "id": "fu-142",
+      "customerId": "cust-18",
+      "employeeId": "usr-3",
+      "type": "email",
+      "notes": "Discussed pending quotation, customer reviewing internally.",
+      "date": "2025-10-29",
+      "createdAt": "2025-10-28T18:30:00.000Z"
+    },
+    {
+      "id": "fu-143",
+      "customerId": "cust-18",
+      "employeeId": "usr-3",
+      "type": "visit",
+      "notes": "Shared revised pricing after negotiation on bulk order.",
+      "date": "2025-12-28",
+      "createdAt": "2025-12-27T18:30:00.000Z"
+    },
+    {
+      "id": "fu-144",
+      "customerId": "cust-19",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Site visit completed, inspected pump installation for spare requirement.",
+      "date": "2026-03-30",
+      "createdAt": "2026-03-29T18:30:00.000Z"
+    },
+    {
+      "id": "fu-145",
+      "customerId": "cust-19",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Site visit completed, inspected pump installation for spare requirement.",
+      "date": "2026-06-28",
+      "createdAt": "2026-06-27T18:30:00.000Z"
+    },
+    {
+      "id": "fu-146",
+      "customerId": "cust-19",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Shared revised pricing after negotiation on bulk order.",
+      "date": "2025-12-15",
+      "createdAt": "2025-12-14T18:30:00.000Z"
+    },
+    {
+      "id": "fu-147",
+      "customerId": "cust-19",
+      "employeeId": "usr-3",
+      "type": "visit",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2026-05-08",
+      "createdAt": "2026-05-07T18:30:00.000Z"
+    },
+    {
+      "id": "fu-148",
+      "customerId": "cust-19",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Discussed pending quotation, customer reviewing internally.",
+      "date": "2025-12-26",
+      "nextFollowUpDate": "2025-10-25",
+      "createdAt": "2025-12-25T18:30:00.000Z"
+    },
+    {
+      "id": "fu-149",
+      "customerId": "cust-19",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Site visit completed, inspected pump installation for spare requirement.",
+      "date": "2026-06-26",
+      "createdAt": "2026-06-25T18:30:00.000Z"
+    },
+    {
+      "id": "fu-150",
+      "customerId": "cust-19",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Shared revised pricing after negotiation on bulk order.",
+      "date": "2025-10-18",
+      "createdAt": "2025-10-17T18:30:00.000Z"
+    },
+    {
+      "id": "fu-151",
+      "customerId": "cust-19",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Shared revised pricing after negotiation on bulk order.",
+      "date": "2026-04-12",
+      "nextFollowUpDate": "2026-02-03",
+      "createdAt": "2026-04-11T18:30:00.000Z"
+    },
+    {
+      "id": "fu-152",
+      "customerId": "cust-19",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2026-10-06",
+      "nextFollowUpDate": "2026-05-26",
+      "createdAt": "2026-10-05T18:30:00.000Z"
+    },
+    {
+      "id": "fu-153",
+      "customerId": "cust-19",
+      "employeeId": "usr-3",
+      "type": "email",
+      "notes": "Shared revised pricing after negotiation on bulk order.",
+      "date": "2026-08-19",
+      "nextFollowUpDate": "2026-06-20",
+      "createdAt": "2026-08-18T18:30:00.000Z"
+    },
+    {
+      "id": "fu-154",
+      "customerId": "cust-20",
+      "employeeId": "usr-6",
+      "type": "visit",
+      "notes": "Customer requested extended credit terms for next order.",
+      "date": "2026-11-27",
+      "nextFollowUpDate": "2026-10-23",
+      "createdAt": "2026-11-26T18:30:00.000Z"
+    },
+    {
+      "id": "fu-155",
+      "customerId": "cust-20",
+      "employeeId": "usr-6",
+      "type": "email",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2026-05-29",
+      "createdAt": "2026-05-28T18:30:00.000Z"
+    },
+    {
+      "id": "fu-156",
+      "customerId": "cust-20",
+      "employeeId": "usr-6",
+      "type": "visit",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2026-02-19",
+      "nextFollowUpDate": "2025-11-07",
+      "createdAt": "2026-02-18T18:30:00.000Z"
+    },
+    {
+      "id": "fu-157",
+      "customerId": "cust-20",
+      "employeeId": "usr-6",
+      "type": "call",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2025-10-26",
+      "createdAt": "2025-10-25T18:30:00.000Z"
+    },
+    {
+      "id": "fu-158",
+      "customerId": "cust-20",
+      "employeeId": "usr-6",
+      "type": "email",
+      "notes": "Introduced new mechanical seal range for their process line.",
+      "date": "2026-02-07",
+      "createdAt": "2026-02-06T18:30:00.000Z"
+    },
+    {
+      "id": "fu-159",
+      "customerId": "cust-20",
+      "employeeId": "usr-6",
+      "type": "email",
+      "notes": "Site visit completed, inspected pump installation for spare requirement.",
+      "date": "2025-12-16",
+      "createdAt": "2025-12-15T18:30:00.000Z"
+    },
+    {
+      "id": "fu-160",
+      "customerId": "cust-20",
+      "employeeId": "usr-6",
+      "type": "email",
+      "notes": "Called to confirm delivery schedule for open Sales Order.",
+      "date": "2026-02-28",
+      "createdAt": "2026-02-27T18:30:00.000Z"
+    },
+    {
+      "id": "fu-161",
+      "customerId": "cust-20",
+      "employeeId": "usr-6",
+      "type": "email",
+      "notes": "Discussed pending quotation, customer reviewing internally.",
+      "date": "2025-12-06",
+      "nextFollowUpDate": "2025-09-30",
+      "createdAt": "2025-12-05T18:30:00.000Z"
+    },
+    {
+      "id": "fu-162",
+      "customerId": "cust-20",
+      "employeeId": "usr-6",
+      "type": "visit",
+      "notes": "Shared revised pricing after negotiation on bulk order.",
+      "date": "2025-12-02",
+      "nextFollowUpDate": "2025-08-01",
+      "createdAt": "2025-12-01T18:30:00.000Z"
+    },
+    {
+      "id": "fu-163",
+      "customerId": "cust-20",
+      "employeeId": "usr-6",
+      "type": "visit",
+      "notes": "Shared revised pricing after negotiation on bulk order.",
+      "date": "2026-01-29",
+      "nextFollowUpDate": "2025-11-24",
+      "createdAt": "2026-01-28T18:30:00.000Z"
+    },
+    {
+      "id": "fu-164",
+      "customerId": "cust-13",
+      "employeeId": "usr-4",
+      "type": "call",
+      "notes": "Scheduled follow-up on recent quotation / outstanding payment.",
+      "date": "2026-12-14",
+      "nextFollowUpDate": "2026-12-22",
+      "createdAt": "2026-12-16T18:30:00.000Z"
+    },
+    {
+      "id": "fu-165",
+      "customerId": "cust-16",
+      "employeeId": "usr-5",
+      "type": "call",
+      "notes": "Scheduled follow-up on recent quotation / outstanding payment.",
+      "date": "2026-12-13",
+      "nextFollowUpDate": "2026-12-21",
+      "createdAt": "2026-12-14T18:30:00.000Z"
+    },
+    {
+      "id": "fu-166",
+      "customerId": "cust-17",
+      "employeeId": "usr-3",
+      "type": "call",
+      "notes": "Scheduled follow-up on recent quotation / outstanding payment.",
+      "date": "2026-12-17",
+      "nextFollowUpDate": "2026-12-20",
+      "createdAt": "2026-12-13T18:30:00.000Z"
+    },
+    {
+      "id": "fu-167",
+      "customerId": "cust-2",
+      "employeeId": "usr-4",
       "type": "call",
       "notes": "Scheduled follow-up on recent quotation / outstanding payment.",
       "date": "2026-12-15",
       "nextFollowUpDate": "2026-12-20",
-      "createdAt": "2026-12-12T18:30:00.000Z"
+      "createdAt": "2026-12-14T18:30:00.000Z"
     },
     {
-      "id": "fu-70",
+      "id": "fu-168",
       "customerId": "cust-8",
       "employeeId": "usr-3",
       "type": "call",
       "notes": "Scheduled follow-up on recent quotation / outstanding payment.",
-      "date": "2026-12-13",
-      "nextFollowUpDate": "2026-12-20",
-      "createdAt": "2026-12-14T18:30:00.000Z"
-    },
-    {
-      "id": "fu-71",
-      "customerId": "cust-4",
-      "employeeId": "usr-5",
-      "type": "call",
-      "notes": "Scheduled follow-up on recent quotation / outstanding payment.",
-      "date": "2026-12-15",
-      "nextFollowUpDate": "2026-12-20",
-      "createdAt": "2026-12-14T18:30:00.000Z"
+      "date": "2026-12-16",
+      "nextFollowUpDate": "2026-12-19",
+      "createdAt": "2026-12-15T18:30:00.000Z"
     }
   ],
   "salesOrders": [

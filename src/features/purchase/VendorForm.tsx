@@ -1,10 +1,12 @@
+import { Boxes, MapPin, Phone } from "lucide-react"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Sheet, SheetBody, SheetContent, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { Sheet, SheetBody, SheetContent, SheetFooter, SheetHeaderTinted } from "@/components/ui/sheet"
+import { SectionCard } from "@/components/SectionHeading"
 import { INDIAN_STATES } from "@/types"
 import type { IndianState, Vendor } from "@/types"
 import { useAppStore } from "@/store"
@@ -82,16 +84,14 @@ export function VendorForm({ open, onOpenChange, vendor }: { open: boolean; onOp
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent>
-        <SheetHeader>
-          <SheetTitle>{vendor ? "Edit Vendor" : "New Vendor"}</SheetTitle>
-        </SheetHeader>
-        <SheetBody className="flex flex-col gap-4">
-          <div className="flex flex-col gap-1.5">
-            <Label required>Vendor Name</Label>
-            <Input value={name} onChange={(e) => setName(e.target.value)} />
-          </div>
-          <div className="grid grid-cols-2 gap-4">
+      <SheetContent size="full">
+        <SheetHeaderTinted icon={Boxes} title={vendor ? "Edit Vendor" : "New Vendor"} />
+        <SheetBody className="mx-auto flex w-full max-w-5xl flex-col gap-6">
+          <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="sm:col-span-3 flex flex-col gap-1.5">
+              <Label required>Vendor Name</Label>
+              <Input value={name} onChange={(e) => setName(e.target.value)} />
+            </div>
             <div className="flex flex-col gap-1.5">
               <Label required>GSTIN</Label>
               <Input value={gstin} onChange={(e) => setGstin(e.target.value)} maxLength={15} className="uppercase" />
@@ -100,52 +100,60 @@ export function VendorForm({ open, onOpenChange, vendor }: { open: boolean; onOp
               <Label required>Payment Terms (days)</Label>
               <Input type="number" value={paymentTermDays} onChange={(e) => setPaymentTermDays(Number(e.target.value) || 0)} />
             </div>
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label required>Address</Label>
-            <Input value={line1} onChange={(e) => setLine1(e.target.value)} />
-          </div>
-          <div className="grid grid-cols-3 gap-4">
-            <div className="flex flex-col gap-1.5">
-              <Label required>City</Label>
-              <Input value={city} onChange={(e) => setCity(e.target.value)} />
+          </section>
+
+          <SectionCard icon={MapPin} color="info" title="Address">
+            <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-1.5">
+                <Label required>Address</Label>
+                <Input value={line1} onChange={(e) => setLine1(e.target.value)} />
+              </div>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div className="flex flex-col gap-1.5">
+                  <Label required>City</Label>
+                  <Input value={city} onChange={(e) => setCity(e.target.value)} />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <Label required>State</Label>
+                  <Select value={state} onValueChange={(v) => setState(v as IndianState)}>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {INDIAN_STATES.map((s) => (
+                        <SelectItem key={s} value={s}>
+                          {s}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <Label required>Pincode</Label>
+                  <Input value={pincode} onChange={(e) => setPincode(e.target.value)} maxLength={6} />
+                </div>
+              </div>
             </div>
-            <div className="flex flex-col gap-1.5">
-              <Label required>State</Label>
-              <Select value={state} onValueChange={(v) => setState(v as IndianState)}>
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {INDIAN_STATES.map((s) => (
-                    <SelectItem key={s} value={s}>
-                      {s}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+          </SectionCard>
+
+          <SectionCard icon={Phone} color="success" title="Contact Person">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="flex flex-col gap-1.5">
+                <Label required>Contact Name</Label>
+                <Input value={contactName} onChange={(e) => setContactName(e.target.value)} />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <Label required>Phone</Label>
+                <Input value={contactPhone} onChange={(e) => setContactPhone(e.target.value)} />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <Label required>Email</Label>
+                <Input type="email" value={contactEmail} onChange={(e) => setContactEmail(e.target.value)} />
+              </div>
             </div>
-            <div className="flex flex-col gap-1.5">
-              <Label required>Pincode</Label>
-              <Input value={pincode} onChange={(e) => setPincode(e.target.value)} maxLength={6} />
-            </div>
-          </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="flex flex-col gap-1.5">
-              <Label required>Contact Name</Label>
-              <Input value={contactName} onChange={(e) => setContactName(e.target.value)} />
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <Label required>Phone</Label>
-              <Input value={contactPhone} onChange={(e) => setContactPhone(e.target.value)} />
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <Label required>Email</Label>
-              <Input type="email" value={contactEmail} onChange={(e) => setContactEmail(e.target.value)} />
-            </div>
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label>Items Supplied</Label>
+          </SectionCard>
+
+          <SectionCard icon={Boxes} color="warning" title="Items Supplied">
             <div className="flex flex-wrap gap-2">
               {ITEM_CATEGORIES.map((item) => (
                 <button
@@ -160,7 +168,7 @@ export function VendorForm({ open, onOpenChange, vendor }: { open: boolean; onOp
                 </button>
               ))}
             </div>
-          </div>
+          </SectionCard>
         </SheetBody>
         <SheetFooter>
           <Button variant="secondary" onClick={() => onOpenChange(false)}>

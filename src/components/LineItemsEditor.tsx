@@ -49,7 +49,7 @@ export function LineItemsEditor({ items, onChange }: { items: LineItem[]; onChan
     <div className="rounded-[var(--radius-card)] border border-border">
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="bg-surface-muted">
+          <thead className="bg-primary-soft/30">
             <tr className="text-left text-xs font-medium uppercase tracking-wide text-text-muted">
               <th className="min-w-[220px] px-3 py-2">Product</th>
               <th className="w-20 px-3 py-2">Qty</th>

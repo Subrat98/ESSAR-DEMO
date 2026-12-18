@@ -1,5 +1,5 @@
 import type { ColumnDef } from "@tanstack/react-table"
-import { MoreHorizontal, Plus } from "lucide-react"
+import { AlertCircle, MoreHorizontal, Plus, Users as UsersIcon, Wallet } from "lucide-react"
 import { useMemo, useState } from "react"
 import { useNavigate, useSearchParams } from "react-router-dom"
 import { Button } from "@/components/ui/button"
@@ -10,9 +10,10 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { DataTable } from "@/components/DataTable"
+import { KpiCard } from "@/components/KpiCard"
 import { PageHeader } from "@/components/PageHeader"
 import { exportToExcel } from "@/lib/exporters"
-import { formatINR } from "@/lib/formatters"
+import { formatINR, formatINRCompact } from "@/lib/formatters"
 import { buildLedgerEntries, outstandingBalance } from "@/lib/ledger"
 import { useAppStore } from "@/store"
 import type { Customer } from "@/types"
@@ -44,6 +45,12 @@ export function CustomersListPage() {
       })),
     [customers, invoices, creditNotes, receipts, users],
   )
+
+  const summary = useMemo(() => {
+    const totalOutstanding = rows.reduce((sum, r) => sum + Math.max(0, r.outstanding), 0)
+    const withOutstanding = rows.filter((r) => r.outstanding > 0.5).length
+    return { total: rows.length, totalOutstanding, withOutstanding }
+  }, [rows])
 
   const columns: ColumnDef<Row, unknown>[] = [
     {
@@ -111,6 +118,13 @@ export function CustomersListPage() {
           </Button>
         }
       />
+
+      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <KpiCard label="Total Customers" value={summary.total} icon={UsersIcon} color="primary" />
+        <KpiCard label="Total Outstanding" value={summary.totalOutstanding} format={(n) => formatINRCompact(n)} icon={Wallet} color="danger" />
+        <KpiCard label="Customers with Dues" value={summary.withOutstanding} icon={AlertCircle} color="warning" />
+      </div>
+
       <DataTable
         columns={columns}
         data={rows}

@@ -5,14 +5,14 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Sheet, SheetBody, SheetContent, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { Sheet, SheetBody, SheetContent, SheetFooter, SheetHeaderTinted } from "@/components/ui/sheet"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { PageHeader } from "@/components/PageHeader"
 import { initials } from "@/lib/formatters"
 import { ROLE_LABELS } from "@/lib/permissions"
 import { useAppStore } from "@/store"
 import type { Role, User } from "@/types"
-import { Plus } from "lucide-react"
+import { Plus, Users as UsersIcon } from "lucide-react"
 
 const ROLES: Role[] = ["owner", "sales_manager", "sales_employee", "accounts_employee", "purchase_employee"]
 
@@ -122,11 +122,9 @@ export function UsersPage() {
       </div>
 
       <Sheet open={formOpen} onOpenChange={setFormOpen}>
-        <SheetContent>
-          <SheetHeader>
-            <SheetTitle>{editing ? "Edit User" : "New User"}</SheetTitle>
-          </SheetHeader>
-          <SheetBody className="flex flex-col gap-4">
+        <SheetContent size="full">
+          <SheetHeaderTinted icon={UsersIcon} title={editing ? "Edit User" : "New User"} />
+          <SheetBody className="mx-auto flex w-full max-w-2xl flex-col gap-4">
             <div className="flex flex-col gap-1.5">
               <Label required>Full Name</Label>
               <Input value={name} onChange={(e) => setName(e.target.value)} />

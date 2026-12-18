@@ -1,8 +1,11 @@
+import { Target, TrendingUp } from "lucide-react"
 import { useMemo, useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { KpiCard } from "@/components/KpiCard"
 import { PageHeader } from "@/components/PageHeader"
+import { sectionBorder, SectionTitle } from "@/components/SectionHeading"
 import { EmployeePerformanceChart } from "@/features/dashboard/charts"
 import { useDashboardData } from "@/features/dashboard/useDashboardData"
 import { formatINRCompact } from "@/lib/formatters"
@@ -28,6 +31,13 @@ export function SalesTargetsPage() {
 
   const people = currentUser?.role === "sales_employee" ? salesPeople.filter((u) => u.id === currentUser.id) : salesPeople
 
+  const monthTotals = useMemo(() => {
+    const target = dashboard.employeePerformance.reduce((sum, e) => sum + e.target, 0)
+    const achieved = dashboard.employeePerformance.reduce((sum, e) => sum + e.achieved, 0)
+    const pct = target ? Math.round((achieved / target) * 100) : 0
+    return { target, achieved, pct }
+  }, [dashboard.employeePerformance])
+
   return (
     <div>
       <PageHeader
@@ -49,7 +59,16 @@ export function SalesTargetsPage() {
         }
       />
 
-      <Card className="mb-6">
+      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <KpiCard label="This Month — Target" value={monthTotals.target} format={(n) => formatINRCompact(n)} icon={Target} color="primary" />
+        <KpiCard label="This Month — Achieved" value={monthTotals.achieved} format={(n) => formatINRCompact(n)} icon={TrendingUp} color="success" />
+        <KpiCard label="Achievement" value={monthTotals.pct} format={(n) => `${n}%`} icon={TrendingUp} color={monthTotals.pct >= 100 ? "success" : "warning"} />
+      </div>
+
+      <Card className="mb-6" style={sectionBorder("primary")}>
+        <CardHeader className="pb-3">
+          <SectionTitle icon={Target} color="primary">Monthly Targets by Employee</SectionTitle>
+        </CardHeader>
         <CardContent className="overflow-x-auto p-0">
           <table className="w-full text-sm">
             <thead className="bg-surface-muted">
@@ -95,9 +114,9 @@ export function SalesTargetsPage() {
       </Card>
 
       {dashboard.employeePerformance.length > 0 && (
-        <Card>
+        <Card style={sectionBorder("accent")}>
           <CardHeader>
-            <CardTitle>This Month — Achievement vs Target</CardTitle>
+            <SectionTitle icon={TrendingUp} color="accent">This Month — Achievement vs Target</SectionTitle>
           </CardHeader>
           <CardContent>
             <EmployeePerformanceChart data={dashboard.employeePerformance} />

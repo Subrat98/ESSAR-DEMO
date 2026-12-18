@@ -4,12 +4,13 @@ import { useNavigate, useParams } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { EmptyState } from "@/components/EmptyState"
 import { PageHeader } from "@/components/PageHeader"
-import { PrintableDocument, PrintableItemsTable } from "@/components/PrintableDocument"
+import { PrintableDocument, PrintableItemsTable, PrintableTotalsBlock } from "@/components/PrintableDocument"
 import { StatusBadge } from "@/components/StatusBadge"
 import { invoiceOutstanding } from "@/lib/ledger"
 import { exportDocumentToPDF } from "@/lib/exporters"
 import { amountInWords, formatDate, formatINR } from "@/lib/formatters"
 import { canRecordPayment } from "@/lib/permissions"
+import { cn } from "@/lib/utils"
 import { useAppStore } from "@/store"
 import { useShallow } from "zustand/react/shallow"
 import { CreditNoteDialog } from "./CreditNoteDialog"
@@ -112,29 +113,22 @@ export function InvoiceDetailPage() {
         footerNote="Subject to Thane jurisdiction. Goods once sold will not be taken back."
       >
         <PrintableItemsTable items={items} />
-        <div className="mt-4 flex justify-end">
-          <div className="w-64 text-xs">
-            <Row label="Subtotal" value={totals.subtotal} />
-            {totals.discountTotal > 0 && <Row label="Discount" value={-totals.discountTotal} />}
-            {totals.taxType === "CGST_SGST" ? (
-              <>
-                <Row label="CGST" value={totals.cgst} />
-                <Row label="SGST" value={totals.sgst} />
-              </>
-            ) : (
-              <Row label="IGST" value={totals.igst} />
-            )}
-            {totals.roundOff !== 0 && <Row label="Round Off" value={totals.roundOff} />}
-            <div className="mt-1 flex justify-between border-t border-[#ddd] pt-1 text-sm font-bold text-primary">
-              <span>Grand Total</span>
-              <span>{totals.grandTotal.toLocaleString("en-IN")}</span>
-            </div>
-          </div>
-        </div>
+        <PrintableTotalsBlock
+          rows={[
+            { label: "Subtotal", value: totals.subtotal },
+            ...(totals.discountTotal > 0 ? [{ label: "Discount", value: -totals.discountTotal }] : []),
+            ...(totals.taxType === "CGST_SGST"
+              ? [{ label: "CGST", value: totals.cgst }, { label: "SGST", value: totals.sgst }]
+              : [{ label: "IGST", value: totals.igst }]),
+            ...(totals.roundOff !== 0 ? [{ label: "Round Off", value: totals.roundOff }] : []),
+          ]}
+          grandTotal={totals.grandTotal}
+        />
         <p className="mt-3 text-xs italic text-[#555]">Amount in words: {amountInWords(totals.grandTotal)}</p>
         {invoice.type === "tax" && (
           <p className="mt-2 text-xs text-[#555]">
-            Outstanding: <span className="font-semibold text-[#111]">{formatINR(outstanding, false)}</span>
+            Outstanding:{" "}
+            <span className={cn("font-semibold", outstanding > 0.5 ? "text-danger" : "text-success")}>{formatINR(outstanding, false)}</span>
           </p>
         )}
       </PrintableDocument>
@@ -145,15 +139,6 @@ export function InvoiceDetailPage() {
           <CreditNoteDialog open={creditNoteOpen} onOpenChange={setCreditNoteOpen} invoice={invoice} />
         </>
       )}
-    </div>
-  )
-}
-
-function Row({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="flex justify-between py-0.5 text-[#555]">
-      <span>{label}</span>
-      <span>{value.toLocaleString("en-IN")}</span>
     </div>
   )
 }

@@ -1,11 +1,13 @@
 import { format } from "date-fns"
+import { Package, Truck } from "lucide-react"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Sheet, SheetBody, SheetContent, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { Sheet, SheetBody, SheetContent, SheetFooter, SheetHeaderTinted } from "@/components/ui/sheet"
+import { SectionCard } from "@/components/SectionHeading"
 import { useAppStore } from "@/store"
 import type { SalesOrder } from "@/types"
 import { useShallow } from "zustand/react/shallow"
@@ -52,12 +54,10 @@ export function DispatchForm({ open, onOpenChange, salesOrder }: { open: boolean
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent>
-        <SheetHeader>
-          <SheetTitle>Create Dispatch — {salesOrder.number}</SheetTitle>
-        </SheetHeader>
-        <SheetBody className="flex flex-col gap-4">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <SheetContent size="full">
+        <SheetHeaderTinted icon={Truck} title={`Create Dispatch — ${salesOrder.number}`} />
+        <SheetBody className="mx-auto flex w-full max-w-5xl flex-col gap-6">
+          <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="flex flex-col gap-1.5">
               <Label required>Dispatch Date</Label>
               <Input type="date" value={dispatchDate} onChange={(e) => setDispatchDate(e.target.value)} />
@@ -74,13 +74,12 @@ export function DispatchForm({ open, onOpenChange, salesOrder }: { open: boolean
               <Label required>Vehicle No.</Label>
               <Input value={vehicleNumber} onChange={(e) => setVehicleNumber(e.target.value)} />
             </div>
-          </div>
+          </section>
 
-          <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-text-muted">Quantities to Dispatch (partial dispatch supported)</p>
-            <div className="rounded-[var(--radius-card)] border border-border">
+          <SectionCard icon={Package} color="warning" title="Quantities to Dispatch (partial dispatch supported)">
+            <div className="overflow-hidden rounded-[var(--radius-card)] border border-border">
               <table className="w-full text-sm">
-                <thead className="bg-surface-muted text-xs uppercase tracking-wide text-text-muted">
+                <thead className="bg-warning-soft/40 text-xs uppercase tracking-wide text-text-muted">
                   <tr>
                     <th className="px-3 py-2 text-left">Item</th>
                     <th className="px-3 py-2 text-right">Ordered</th>
@@ -88,7 +87,7 @@ export function DispatchForm({ open, onOpenChange, salesOrder }: { open: boolean
                     <th className="px-3 py-2 text-right">Dispatch Now</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="bg-surface">
                   {salesOrder.items.map((it) => {
                     const dispatched = alreadyDispatched(it.productId)
                     const remaining = Math.max(0, it.qty - dispatched)
@@ -113,7 +112,7 @@ export function DispatchForm({ open, onOpenChange, salesOrder }: { open: boolean
                 </tbody>
               </table>
             </div>
-          </div>
+          </SectionCard>
         </SheetBody>
         <SheetFooter>
           <Button variant="secondary" onClick={() => onOpenChange(false)}>

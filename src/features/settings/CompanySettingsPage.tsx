@@ -1,4 +1,4 @@
-import { Download, RotateCcw, Save, Upload } from "lucide-react"
+import { Building2, Database, Download, Hash, Landmark, RotateCcw, Save, Upload } from "lucide-react"
 import { type ChangeEvent, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import { PageHeader } from "@/components/PageHeader"
+import { sectionBorder, SectionTitle } from "@/components/SectionHeading"
 import { NUMBERING_LABELS, NUMBERING_PREFIXES } from "@/lib/numbering"
 import { STORAGE_KEY, useAppStore } from "@/store"
 import { INDIAN_STATES } from "@/types"
@@ -115,9 +116,9 @@ export function CompanySettingsPage() {
         }
       />
 
-      <Card className="mb-6">
+      <Card className="mb-6" style={sectionBorder("primary")}>
         <CardContent className="flex flex-col gap-5 py-5">
-          <h3 className="text-sm font-semibold text-text">Company Profile</h3>
+          <SectionTitle icon={Building2} color="primary">Company Profile</SectionTitle>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
               <Label required>Company Name</Label>
@@ -179,9 +180,9 @@ export function CompanySettingsPage() {
         </CardContent>
       </Card>
 
-      <Card className="mb-6">
+      <Card className="mb-6" style={sectionBorder("success")}>
         <CardContent className="flex flex-col gap-5 py-5">
-          <h3 className="text-sm font-semibold text-text">Bank Details</h3>
+          <SectionTitle icon={Landmark} color="success">Bank Details</SectionTitle>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
               <Label required>Bank Name</Label>
@@ -207,18 +208,18 @@ export function CompanySettingsPage() {
         </CardContent>
       </Card>
 
-      <Card>
+      <Card style={sectionBorder("info")}>
         <CardContent className="flex flex-col gap-4 py-5">
           <div>
-            <h3 className="text-sm font-semibold text-text">Document Numbering</h3>
-            <p className="text-xs text-text-muted">Prefixes follow the pattern ESC/[PREFIX]/[Financial Year]/[Sequence]. Sequences reset each Indian financial year (April–March).</p>
+            <SectionTitle icon={Hash} color="info">Document Numbering</SectionTitle>
+            <p className="mt-1 text-xs text-text-muted">Prefixes follow the pattern ESC/[PREFIX]/[Financial Year]/[Sequence]. Sequences reset each Indian financial year (April–March).</p>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {SERIES_KEYS.map((key) => {
               const prefix = customPrefixes[key] ?? NUMBERING_PREFIXES[key]
               const nextSeq = Object.entries(numberingState).filter(([k]) => k.startsWith(`${key}:`)).reduce((max, [, v]) => Math.max(max, v), 0) + 1
               return (
-                <div key={key} className="flex items-center justify-between rounded-[var(--radius-control)] border border-border px-3 py-2.5">
+                <div key={key} className="flex items-center justify-between rounded-[var(--radius-control)] border border-info/15 bg-info-soft/40 px-3 py-2.5">
                   <div>
                     <p className="text-sm font-medium text-text">{NUMBERING_LABELS[key]}</p>
                     <p className="text-xs text-text-muted">
@@ -233,11 +234,11 @@ export function CompanySettingsPage() {
         </CardContent>
       </Card>
 
-      <Card className="mt-6">
+      <Card className="mt-6" style={sectionBorder("warning")}>
         <CardContent className="flex flex-col gap-4 py-5">
           <div>
-            <h3 className="text-sm font-semibold text-text">Data Backup</h3>
-            <p className="text-xs text-text-muted">
+            <SectionTitle icon={Database} color="warning">Data Backup</SectionTitle>
+            <p className="mt-1 text-xs text-text-muted">
               All data lives in this browser's local storage. Download a backup periodically, and restore it here if needed.
             </p>
           </div>

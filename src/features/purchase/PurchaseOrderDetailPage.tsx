@@ -4,7 +4,7 @@ import { useNavigate, useParams } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { EmptyState } from "@/components/EmptyState"
 import { PageHeader } from "@/components/PageHeader"
-import { PrintableDocument, PrintableItemsTable } from "@/components/PrintableDocument"
+import { PrintableDocument, PrintableItemsTable, PrintableTotalsBlock } from "@/components/PrintableDocument"
 import { StatusBadge } from "@/components/StatusBadge"
 import { computeTotals } from "@/lib/gst"
 import { exportDocumentToPDF } from "@/lib/exporters"
@@ -97,35 +97,18 @@ export function PurchaseOrderDetailPage() {
         showBankDetails
       >
         <PrintableItemsTable items={items} />
-        <div className="mt-4 flex justify-end">
-          <div className="w-64 text-xs">
-            {totals.taxType === "CGST_SGST" ? (
-              <>
-                <Row label="CGST" value={totals.cgst} />
-                <Row label="SGST" value={totals.sgst} />
-              </>
-            ) : (
-              <Row label="IGST" value={totals.igst} />
-            )}
-            <div className="mt-1 flex justify-between border-t border-[#ddd] pt-1 text-sm font-bold text-primary">
-              <span>Grand Total</span>
-              <span>{totals.grandTotal.toLocaleString("en-IN")}</span>
-            </div>
-          </div>
-        </div>
+        <PrintableTotalsBlock
+          rows={
+            totals.taxType === "CGST_SGST"
+              ? [{ label: "CGST", value: totals.cgst }, { label: "SGST", value: totals.sgst }]
+              : [{ label: "IGST", value: totals.igst }]
+          }
+          grandTotal={totals.grandTotal}
+        />
         <p className="mt-3 text-xs italic text-[#555]">Amount in words: {amountInWords(totals.grandTotal)}</p>
       </PrintableDocument>
 
       <DebitNoteDialog open={debitNoteOpen} onOpenChange={setDebitNoteOpen} purchaseOrder={po} />
-    </div>
-  )
-}
-
-function Row({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="flex justify-between py-0.5 text-[#555]">
-      <span>{label}</span>
-      <span>{value.toLocaleString("en-IN")}</span>
     </div>
   )
 }

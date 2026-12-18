@@ -1,4 +1,5 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog"
+import type { LucideIcon } from "lucide-react"
 import { X } from "lucide-react"
 import * as React from "react"
 import { cn } from "@/lib/utils"
@@ -9,13 +10,14 @@ export const SheetTrigger = DialogPrimitive.Trigger
 export const SheetClose = DialogPrimitive.Close
 
 interface SheetContentProps extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> {
-  size?: "sm" | "md" | "lg"
+  size?: "sm" | "md" | "lg" | "full"
 }
 
 const SIZE_CLASSES: Record<NonNullable<SheetContentProps["size"]>, string> = {
-  sm: "max-w-md",
-  md: "max-w-xl",
-  lg: "max-w-2xl",
+  sm: "right-0 top-0 h-full w-full border-l max-w-md",
+  md: "right-0 top-0 h-full w-full border-l max-w-xl",
+  lg: "right-0 top-0 h-full w-full border-l max-w-2xl",
+  full: "inset-0 h-full w-full",
 }
 
 export const SheetContent = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Content>, SheetContentProps>(
@@ -25,7 +27,7 @@ export const SheetContent = React.forwardRef<React.ElementRef<typeof DialogPrimi
       <DialogPrimitive.Content
         ref={ref}
         className={cn(
-          "sheet-content fixed right-0 top-0 z-50 flex h-full w-full flex-col border-l border-border bg-surface shadow-[var(--shadow-popover)]",
+          "sheet-content fixed z-50 flex flex-col border-border bg-surface shadow-[var(--shadow-popover)]",
           SIZE_CLASSES[size],
           className,
         )}
@@ -33,7 +35,7 @@ export const SheetContent = React.forwardRef<React.ElementRef<typeof DialogPrimi
       >
         {children}
         <DialogPrimitive.Close className="absolute right-4 top-4 rounded-sm text-text-muted opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          <X className="h-4 w-4" />
+          <X className="h-5 w-5" />
           <span className="sr-only">Close</span>
         </DialogPrimitive.Close>
       </DialogPrimitive.Content>
@@ -58,6 +60,20 @@ export const SheetTitle = React.forwardRef<
   <DialogPrimitive.Title ref={ref} className={cn("text-base font-semibold text-text", className)} {...props} />
 ))
 SheetTitle.displayName = "SheetTitle"
+
+/** A soft red-tinted header band with an icon chip, for full-page form popups. */
+export function SheetHeaderTinted({ icon: Icon, title }: { icon: LucideIcon; title: React.ReactNode }) {
+  return (
+    <SheetHeader className="bg-gradient-to-r from-primary-soft/70 via-primary-soft/25 to-transparent">
+      <div className="flex items-center gap-3">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-primary text-white shadow-[0_2px_8px_-2px_rgba(220,38,38,0.4)]">
+          <Icon className="h-[18px] w-[18px]" />
+        </span>
+        <SheetTitle className="text-lg">{title}</SheetTitle>
+      </div>
+    </SheetHeader>
+  )
+}
 export const SheetDescription = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Description>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>

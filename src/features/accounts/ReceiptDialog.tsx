@@ -1,4 +1,5 @@
 import { format } from "date-fns"
+import { Wallet } from "lucide-react"
 import { useEffect, useMemo, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
@@ -6,7 +7,8 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Sheet, SheetBody, SheetContent, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { Sheet, SheetBody, SheetContent, SheetFooter, SheetHeaderTinted } from "@/components/ui/sheet"
+import { SectionCard } from "@/components/SectionHeading"
 import { invoiceOutstanding } from "@/lib/ledger"
 import { formatDate, formatINR } from "@/lib/formatters"
 import { useAppStore } from "@/store"
@@ -93,12 +95,10 @@ export function ReceiptDialog({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent size="lg">
-        <SheetHeader>
-          <SheetTitle>Record Payment</SheetTitle>
-        </SheetHeader>
-        <SheetBody className="flex flex-col gap-5">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <SheetContent size="full">
+        <SheetHeaderTinted icon={Wallet} title="Record Payment" />
+        <SheetBody className="mx-auto flex w-full max-w-5xl flex-col gap-6">
+          <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div className="flex flex-col gap-1.5">
               <Label required>Customer</Label>
               <Select value={selectedCustomerId} onValueChange={setSelectedCustomerId} disabled={!!customerId}>
@@ -141,18 +141,17 @@ export function ReceiptDialog({
               <Label required>Bank</Label>
               <Input value={bank} onChange={(e) => setBank(e.target.value)} placeholder="e.g. HDFC Bank" />
             </div>
-          </div>
+          </section>
 
-          <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-text-muted">Allocate Across Invoices (part-payment supported)</p>
+          <SectionCard icon={Wallet} color="success" title="Allocate Across Invoices (part-payment supported)">
             {!selectedCustomerId ? (
               <p className="text-sm text-text-muted">Select a customer to see outstanding invoices.</p>
             ) : outstandingInvoices.length === 0 ? (
               <p className="text-sm text-text-muted">No outstanding invoices for this customer.</p>
             ) : (
-              <div className="rounded-[var(--radius-card)] border border-border">
+              <div className="overflow-hidden rounded-[var(--radius-card)] border border-border">
                 <table className="w-full text-sm">
-                  <thead className="bg-surface-muted text-xs uppercase tracking-wide text-text-muted">
+                  <thead className="bg-success-soft/40 text-xs uppercase tracking-wide text-text-muted">
                     <tr>
                       <th className="w-8 px-3 py-2" />
                       <th className="px-3 py-2 text-left">Invoice</th>
@@ -191,7 +190,7 @@ export function ReceiptDialog({
                 </table>
               </div>
             )}
-          </div>
+          </SectionCard>
 
           <div className="rounded-[var(--radius-card)] bg-primary-soft px-4 py-3 text-right">
             <span className="mr-2 text-xs font-semibold uppercase tracking-wide text-primary">Total Receipt Amount</span>

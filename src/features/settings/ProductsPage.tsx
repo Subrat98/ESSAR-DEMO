@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react"
+import { Package, Plus } from "lucide-react"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import type { ColumnDef } from "@tanstack/react-table"
@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Sheet, SheetBody, SheetContent, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { Sheet, SheetBody, SheetContent, SheetFooter, SheetHeaderTinted } from "@/components/ui/sheet"
 import { DataTable } from "@/components/DataTable"
 import { PageHeader } from "@/components/PageHeader"
 import { exportToExcel } from "@/lib/exporters"
@@ -106,11 +106,9 @@ export function ProductsPage() {
       />
 
       <Sheet open={formOpen} onOpenChange={setFormOpen}>
-        <SheetContent>
-          <SheetHeader>
-            <SheetTitle>{editing ? "Edit Product" : "New Product"}</SheetTitle>
-          </SheetHeader>
-          <SheetBody className="flex flex-col gap-4">
+        <SheetContent size="full">
+          <SheetHeaderTinted icon={Package} title={editing ? "Edit Product" : "New Product"} />
+          <SheetBody className="mx-auto flex w-full max-w-2xl flex-col gap-4">
             <div className="flex flex-col gap-1.5">
               <Label required>Product Name</Label>
               <Input value={name} onChange={(e) => setName(e.target.value)} />
