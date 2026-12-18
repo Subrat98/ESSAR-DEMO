@@ -10,6 +10,15 @@ export default defineConfig({
       '@': path.resolve(import.meta.dirname, './src'),
     },
   },
+  server: {
+    host: '0.0.0.0',
+    allowedHosts: ['essar-demo.onrender.com'],
+  },
+  preview: {
+    host: '0.0.0.0',
+    port: process.env.PORT ? Number(process.env.PORT) : 4173,
+    allowedHosts: ['essar-demo.onrender.com'],
+  },
   test: {
     environment: 'jsdom',
     globals: true,
