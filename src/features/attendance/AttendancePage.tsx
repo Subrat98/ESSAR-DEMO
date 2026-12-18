@@ -1,10 +1,12 @@
 import { addMonths, endOfMonth, format, getDay, isWeekend, startOfMonth, subMonths } from "date-fns"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { CalendarCheck, CalendarDays, ChevronLeft, ChevronRight, Users as UsersIcon, UserX } from "lucide-react"
 import { useMemo, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { KpiCard } from "@/components/KpiCard"
 import { PageHeader } from "@/components/PageHeader"
+import { sectionBorder, SectionTitle } from "@/components/SectionHeading"
 import { exportToExcel } from "@/lib/exporters"
 import { canMarkTeamAttendance } from "@/lib/permissions"
 import { useAppStore } from "@/store"
@@ -64,16 +66,32 @@ export function AttendancePage() {
     })
   }, [attendance, visibleUsers, month, days])
 
+  const todaySummary = useMemo(() => {
+    const todayRecords = visibleUsers.map((u) => attendance.find((a) => a.employeeId === u.id && a.date === todayISO))
+    const present = todayRecords.filter((r) => r?.status === "present" || r?.status === "wfh").length
+    const away = todayRecords.filter((r) => r?.status === "absent" || r?.status === "leave").length
+    const avgPct = teamSummary.length ? Math.round(teamSummary.reduce((sum, r) => sum + r.pct, 0) / teamSummary.length) : 0
+    return { present, away, avgPct }
+  }, [attendance, visibleUsers, todayISO, teamSummary])
+
   return (
     <div>
       <PageHeader title="Attendance" description="Mark daily attendance and review monthly summaries." />
 
+      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <KpiCard label="Present Today" value={todaySummary.present} icon={CalendarCheck} color="success" />
+        <KpiCard label="Absent / Leave Today" value={todaySummary.away} icon={UserX} color="danger" />
+        <KpiCard label="Avg Attendance" value={todaySummary.avgPct} format={(n) => `${n}%`} icon={UsersIcon} color="primary" />
+      </div>
+
       {currentUser && (
-        <Card className="mb-6">
+        <Card className="mb-6" style={sectionBorder("primary")}>
           <CardContent className="flex flex-wrap items-center justify-between gap-4 py-4">
             <div>
-              <p className="text-sm font-semibold text-text">Today — {format(new Date(), "dd MMM yyyy")}</p>
-              <p className="text-xs text-text-muted">{myTodayRecord ? "Marked" : "Not marked yet"}</p>
+              <SectionTitle icon={CalendarCheck} color="primary">
+                Today — {format(new Date(), "dd MMM yyyy")}
+              </SectionTitle>
+              <p className="mt-1 text-xs text-text-muted">{myTodayRecord ? "Marked" : "Not marked yet"}</p>
             </div>
             <div className="flex flex-wrap gap-2">
               {STATUS_OPTIONS.map((status) => (
@@ -91,9 +109,12 @@ export function AttendancePage() {
         </Card>
       )}
 
-      <Card className="mb-6">
+      <Card className="mb-6" style={sectionBorder("info")}>
         <CardContent className="py-5">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <SectionTitle icon={CalendarDays} color="info">
+            Monthly Calendar
+          </SectionTitle>
+          <div className="mb-4 mt-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <Button variant="ghost" size="icon" onClick={() => setMonth((m) => subMonths(m, 1))}>
                 <ChevronLeft className="h-4 w-4" />
@@ -163,11 +184,12 @@ export function AttendancePage() {
       </Card>
 
       {canManageTeam && (
-        <Card>
-          <CardContent className="p-0">
-            <div className="flex items-center justify-between border-b border-border px-5 py-3">
-              <h3 className="text-sm font-semibold text-text">Team Summary — {format(month, "MMMM yyyy")}</h3>
-              <Button
+        <Card style={sectionBorder("success")}>
+          <CardHeader className="flex flex-row items-center justify-between border-b border-border px-5 py-3">
+            <SectionTitle icon={UsersIcon} color="success">
+              Team Summary — {format(month, "MMMM yyyy")}
+            </SectionTitle>
+            <Button
                 size="sm"
                 variant="secondary"
                 onClick={() =>
@@ -180,9 +202,10 @@ export function AttendancePage() {
               >
                 Export
               </Button>
-            </div>
+          </CardHeader>
+          <CardContent className="p-0">
             <table className="w-full text-sm">
-              <thead className="bg-surface-muted text-xs uppercase tracking-wide text-text-muted">
+              <thead className="bg-success-soft/40 text-xs uppercase tracking-wide text-text-muted">
                 <tr>
                   <th className="px-5 py-2.5 text-left">Employee</th>
                   <th className="px-5 py-2.5 text-right">Present</th>
